@@ -1,0 +1,117 @@
+{
+    "version": "1.17",
+    "alias": "Author a Layer Override",
+    "meta_data": {
+        "positions": {
+            "/CreateAssetStage": [
+                0,
+                0
+            ],
+            "/AddOverrideLayer": [
+                0,
+                100
+            ],
+            "/ReferenceModel": [
+                0,
+                200
+            ],
+            "/AuthorVisibility": [
+                0,
+                300
+            ],
+            "/SaveOverrideLayer": [
+                0,
+                400
+            ],
+            "/SaveAssetLayer": [
+                0,
+                500
+            ],
+            "/InspectComposition": [
+                0,
+                600
+            ]
+        }
+    },
+    "nodes": {
+        "/": {
+            "child_order": [
+                "CreateAssetStage",
+                "AddOverrideLayer",
+                "ReferenceModel",
+                "AuthorVisibility",
+                "SaveOverrideLayer",
+                "SaveAssetLayer",
+                "InspectComposition"
+            ]
+        },
+        "/CreateAssetStage": {
+            "start_point": true,
+            "attrs": {
+                "output_dir": {
+                    "value": "${path::}/output/edit-target"
+                }
+            },
+            "code": [
+                "from usd_for_nxt import override_example",
+                "STAGE.stage = override_example.create_example_stage(self.output_dir)"
+            ]
+        },
+        "/AddOverrideLayer": {
+            "attrs": {},
+            "code": [
+                "from usd_for_nxt import override_example",
+                "STAGE.override_layer = override_example.add_override_layer(STAGE.stage)"
+            ],
+            "execute_in": "/CreateAssetStage"
+        },
+        "/ReferenceModel": {
+            "attrs": {
+                "model_path": {
+                    "value": "${path::}/assets/Model.usda"
+                }
+            },
+            "code": [
+                "from usd_for_nxt import override_example",
+                "STAGE.geom = override_example.reference_example_model(STAGE.stage, self.model_path)"
+            ],
+            "execute_in": "/AddOverrideLayer"
+        },
+        "/AuthorVisibility": {
+            "attrs": {
+                "visibility": {
+                    "value": "invisible"
+                }
+            },
+            "code": [
+                "from usd_for_nxt import prims",
+                "self.attribute = prims.set_visibility_in_layer(STAGE.stage, STAGE.override_layer, STAGE.geom, self.visibility)"
+            ],
+            "execute_in": "/ReferenceModel"
+        },
+        "/SaveOverrideLayer": {
+            "attrs": {},
+            "code": [
+                "from usd_for_nxt import stages",
+                "stages.save_layer(STAGE.override_layer)"
+            ],
+            "execute_in": "/AuthorVisibility"
+        },
+        "/SaveAssetLayer": {
+            "attrs": {},
+            "code": [
+                "from usd_for_nxt import stages",
+                "stages.save_root_layer(STAGE.stage)"
+            ],
+            "execute_in": "/SaveOverrideLayer"
+        },
+        "/InspectComposition": {
+            "attrs": {},
+            "code": [
+                "from usd_for_nxt import override_example",
+                "self.report = override_example.print_report(STAGE.stage, STAGE.geom)"
+            ],
+            "execute_in": "/SaveAssetLayer"
+        }
+    }
+}

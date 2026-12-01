@@ -77,6 +77,22 @@
             "/OpenExisting": [
                 0,
                 500
+            ],
+            "/GetEditTarget": [
+                1000,
+                0
+            ],
+            "/SetEditTarget": [
+                1000,
+                100
+            ],
+            "/SaveLayer": [
+                1000,
+                200
+            ],
+            "/CreateAttribute": [
+                1000,
+                300
             ]
         }
     },
@@ -406,6 +422,72 @@
             "code": [
                 "from usd_for_nxt import stages",
                 "self.root_layer = stages.open_layer(self.directory)"
+            ]
+        },
+        "/GetEditTarget": {
+            "attrs": {
+                "stage": {
+                    "comment": "USD stage"
+                },
+                "edit_target": {
+                    "comment": "Current Usd.EditTarget"
+                }
+            },
+            "code": [
+                "from usd_for_nxt import stages",
+                "self.edit_target = stages.get_edit_target(self.stage)"
+            ]
+        },
+        "/SetEditTarget": {
+            "attrs": {
+                "stage": {
+                    "comment": "USD stage"
+                },
+                "layer": {
+                    "comment": "Sdf.Layer in the local layer stack"
+                },
+                "previous_edit_target": {
+                    "comment": "Previous Usd.EditTarget"
+                }
+            },
+            "code": [
+                "from usd_for_nxt import stages",
+                "self.previous_edit_target = stages.set_edit_target(self.stage, self.layer)"
+            ]
+        },
+        "/SaveLayer": {
+            "attrs": {
+                "layer": {
+                    "comment": "File-backed Sdf.Layer to save"
+                }
+            },
+            "code": [
+                "from usd_for_nxt import stages",
+                "stages.save_layer(self.layer)"
+            ]
+        },
+        "/CreateAttribute": {
+            "attrs": {
+                "prim": {
+                    "comment": "Destination Usd.Prim"
+                },
+                "attr_name": {
+                    "comment": "USD attribute name"
+                },
+                "attribute": {
+                    "comment": "Authored Usd.Attribute"
+                },
+                "type_name": {
+                    "value": "string",
+                    "comment": "USD type name, such as string, token or float"
+                },
+                "custom": {
+                    "value": "True"
+                }
+            },
+            "code": [
+                "from usd_for_nxt import prims",
+                "self.attribute = prims.create_attribute(self.prim, self.attr_name, self.type_name, self.custom)"
             ]
         }
     }

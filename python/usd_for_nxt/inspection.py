@@ -33,3 +33,18 @@ def apply_namespace_edit(layer, source, operation, *, destination=None, parent=N
     edit.Add(source, target)
     if not layer.Apply(edit):
         raise ValueError(f"Could not {operation} {source} in {layer.identifier}")
+
+
+def inspect_prim_stack(prim):
+    """Return the contributing specs in USD strength order."""
+    if not prim:
+        raise ValueError("Inspecting a prim stack requires a valid prim.")
+    return [
+        {"layer": spec.layer.identifier, "path": str(spec.path), "specifier": str(spec.specifier)}
+        for spec in prim.GetPrimStack()
+    ]
+
+
+def report_composition_errors(stage):
+    """Return the errors reported for the currently composed stage."""
+    return [str(error) for error in stage.GetCompositionErrors()]
