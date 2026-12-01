@@ -23,7 +23,7 @@ source .venv/bin/activate
 Install the headless dependencies and run the asset assembly graph.
 
 ```sh
-python -m pip install -r requirements.txt
+python -m pip install -e . -r requirements.txt
 python -c "import nxt; nxt.execute_graph('examples/AssembleAsset.nxt')"
 ```
 
@@ -35,7 +35,7 @@ open `examples/AssembleAsset.nxt`, and execute the **AssembleAsset** node.
 Adjust its model, look, asset name, and output attributes to use your own files.
 
 ```sh
-python -m pip install -r requirements.txt nxt-editor==4.7.0
+python -m pip install -e . -r requirements.txt nxt-editor==4.7.0
 nxt ui
 ```
 
@@ -68,3 +68,19 @@ opens a USD layer and reports failure. **CreateNew** creates a stage.
 The inspection and conversion nodes require the corresponding OpenUSD tools
 on PATH. For `usdview`, use a full OpenUSD build with imaging and its UI
 dependencies.
+
+## Python library
+
+The editable install exposes `usd_for_nxt` from `python/usd_for_nxt/`.
+NXT nodes import these modules and pass graph attributes as arguments. You can
+also import them from a regular Python process with OpenUSD installed.
+
+```python
+from usd_for_nxt.asset_workflow import assemble_asset
+
+report = assemble_asset("model.usda", "output/Asset.usda", "Asset")
+```
+
+Keep the Python function signatures and graph inputs and outputs stable when
+changing implementation details. Restart NXT after editing a Python module so
+the next run loads the updated module.

@@ -286,12 +286,8 @@
         "/UsdCat": {
             "start_point": false,
             "code": [
-                "import shutil",
-                "import subprocess",
-                "executable = shutil.which('usdcat')",
-                "if executable is None:",
-                "    raise RuntimeError('usdcat was not found on PATH. Install the OpenUSD command-line tools.')",
-                "subprocess.run([executable, self.USD_file], check=True)"
+                "from usd_for_nxt import tools",
+                "tools.cat(self.USD_file)"
             ]
         },
         "/UsdConvert": {
@@ -303,12 +299,8 @@
                 }
             },
             "code": [
-                "import shutil",
-                "import subprocess",
-                "executable = shutil.which('usdcat')",
-                "if executable is None:",
-                "    raise RuntimeError('usdcat was not found on PATH. Install the OpenUSD command-line tools.')",
-                "subprocess.run([executable, '-o', self.converted_file, self.USD_file], check=True)"
+                "from usd_for_nxt import tools",
+                "tools.convert(self.USD_file, self.converted_file)"
             ]
         },
         "/UsdDiff": {
@@ -321,37 +313,22 @@
                 }
             },
             "code": [
-                "import shutil",
-                "import subprocess",
-                "executable = shutil.which('usddiff')",
-                "if executable is None:",
-                "    raise RuntimeError('usddiff was not found on PATH. Install the OpenUSD command-line tools.')",
-                "result = subprocess.run([executable, '-n', self.USD_file, self.diff_file])",
-                "if result.returncode not in (0, 1):",
-                "    result.check_returncode()",
-                "self.different = result.returncode == 1"
+                "from usd_for_nxt import tools",
+                "self.different = tools.diff(self.USD_file, self.diff_file)"
             ]
         },
         "/UsdEdit": {
             "start_point": false,
             "code": [
-                "import shutil",
-                "import subprocess",
-                "executable = shutil.which('usdedit')",
-                "if executable is None:",
-                "    raise RuntimeError('usdedit was not found on PATH. Install the OpenUSD command-line tools.')",
-                "self.process = subprocess.Popen([executable, self.USD_file])"
+                "from usd_for_nxt import tools",
+                "self.process = tools.edit(self.USD_file)"
             ]
         },
         "/UsdView": {
             "start_point": false,
             "code": [
-                "import shutil",
-                "import subprocess",
-                "executable = shutil.which('usdview')",
-                "if executable is None:",
-                "    raise RuntimeError('usdview was not found on PATH. Install the OpenUSD command-line tools.')",
-                "self.process = subprocess.Popen([executable, self.USD_file])"
+                "from usd_for_nxt import tools",
+                "self.process = tools.view(self.USD_file)"
             ]
         }
     }

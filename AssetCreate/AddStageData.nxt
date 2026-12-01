@@ -72,7 +72,8 @@
         },
         "/RootLayerSave2": {
             "code": [
-                "STAGE.stage.GetRootLayer().Save()",
+                "from usd_for_nxt import stages",
+                "stages.save_root_layer(STAGE.stage)",
                 "STAGE.stage = None"
             ]
         }

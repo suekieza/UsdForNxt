@@ -108,7 +108,8 @@
                 }
             },
             "code": [
-                "self.prim = self.stage.DefinePrim('${prim_name}', '${type_usdgeom}').GetPrim()"
+                "from usd_for_nxt import prims",
+                "self.prim = prims.define_prim(self.stage, self.prim_name, self.type_usdgeom)"
             ]
         },
         "/OpenOrFind_CreateAsset/StageOpen_CreateAsset/DefinePrim_CreateAsset/ModelApi2": {
@@ -173,7 +174,8 @@
         },
         "/RootLayerSave2": {
             "code": [
-                "STAGE.stage.GetRootLayer().Save()",
+                "from usd_for_nxt import stages",
+                "stages.save_root_layer(STAGE.stage)",
                 "STAGE.stage = None"
             ]
         }

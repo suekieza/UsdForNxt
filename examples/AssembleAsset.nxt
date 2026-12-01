@@ -32,14 +32,8 @@
                 }
             },
             "code": [
-                "import json",
-                "import runpy",
-                "from pathlib import Path",
-                "workflow = runpy.run_path(str(Path(r'${path::}').parent / 'asset_workflow.py'))",
-                "self.report = workflow['assemble_asset'](self.model_path, self.output_path, self.asset_name, self.look_path)",
-                "print(json.dumps(self.report, indent=2))",
-                "if self.report['errors']:",
-                "    raise RuntimeError('Asset validation failed. See the report above.')"
+                "from usd_for_nxt import asset_workflow",
+                "self.report = asset_workflow.assemble_and_report(self.model_path, self.output_path, self.asset_name, self.look_path)"
             ]
         }
     }

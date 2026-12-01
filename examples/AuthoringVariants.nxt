@@ -241,9 +241,7 @@
                     "value": "${path::}/tests/AuthorVariants.usda"
                 }
             },
-            "code": [
-                "from pxr import Usd, Sdf, UsdGeom"
-            ]
+            "code": []
         },
         "/OpenOrFind_hello": {
             "start_point": true,
@@ -260,17 +258,8 @@
                 }
             },
             "code": [
-                "if Usd.Stage.IsSupportedFile('${directory}'):",
-                "    root_layer = Sdf.Layer.FindOrOpen('${directory}')",
-                "    if not root_layer:",
-                "        if Sdf.Layer.GetLoadedLayers():",
-                "            for layer in Sdf.Layer.GetLoadedLayers():",
-                "                temp_stage = Usd.Stage.Open(layer)",
-                "                temp_stage = None",
-                "        root_layer = Sdf.Layer.CreateNew('${directory}')",
-                "    stage = Usd.Stage.Open(root_layer)",
-                "else:",
-                "    print('None supported file: ''${directory}')"
+                "from usd_for_nxt import stages",
+                "self.root_layer = stages.open_layer(self.directory, create=True, strict=False)"
             ]
         },
         "/OpenOrFind_hello/StageOpen_hello": {
@@ -287,8 +276,8 @@
                 }
             },
             "code": [
-                "",
-                "self.stage = Usd.Stage.Open('${directory}')"
+                "from usd_for_nxt import stages",
+                "self.stage = stages.open_stage(self.directory)"
             ]
         },
         "/OpenOrFind_hello/StageOpen_hello/Sphere_world": {
@@ -296,9 +285,9 @@
                 "colorAttr": {}
             },
             "code": [
-                "self.prim = self.stage.DefinePrim('${prim_name}', '${type_usdgeom}')",
-                "self.colorAttr = UsdGeom.Gprim.Get(self.stage, '${prim_name}').GetDisplayColorAttr()",
-                "self.colorAttr.Clear()"
+                "from usd_for_nxt import prims, composition",
+                "self.prim = prims.define_prim(self.stage, self.prim_name, self.type_usdgeom)",
+                "self.colorAttr = composition.clear_display_color(self.stage, self.prim_name)"
             ]
         },
         "/OpenOrFind_hello/StageOpen_hello/Sphere_world/AddVariantSet_color": {
@@ -318,7 +307,8 @@
                 }
             },
             "code": [
-                "self.vset = self.prim.GetVariantSets().AddVariantSet('${variant_set_name}')"
+                "from usd_for_nxt import composition",
+                "self.vset = composition.add_variant_set(self.prim, self.variant_set_name)"
             ]
         },
         "/OpenOrFind_hello/StageOpen_hello/Sphere_world/AddVariantSet_color/AddVariant_blue": {
@@ -330,7 +320,8 @@
                 }
             },
             "code": [
-                "self.vset.AddVariant('${variant_name}')"
+                "from usd_for_nxt import composition",
+                "composition.add_variant(self.vset, self.variant_name)"
             ]
         },
         "/OpenOrFind_hello/StageOpen_hello/Sphere_world/AddVariantSet_color/AddVariant_green": {
@@ -347,7 +338,8 @@
                 }
             },
             "code": [
-                "self.vset.AddVariant('${variant_name}')"
+                "from usd_for_nxt import composition",
+                "composition.add_variant(self.vset, self.variant_name)"
             ]
         },
         "/OpenOrFind_hello/StageOpen_hello/Sphere_world/AddVariantSet_color/AddVariant_green/SetVariantSelection_blue": {
@@ -362,14 +354,14 @@
                 }
             },
             "code": [
-                "self.vset.SetVariantSelection('${variant_name}')"
+                "from usd_for_nxt import composition",
+                "composition.select_variant(self.vset, self.variant_name)"
             ]
         },
         "/OpenOrFind_hello/StageOpen_hello/Sphere_world/AddVariantSet_color/AddVariant_green/SetVariantSelection_blue/GetVariantEditContext_blue": {
             "code": [
-                "with self.vset.GetVariantEditContext():",
-                "    self.colorAttr.Set([(0,0,1)])",
-                ""
+                "from usd_for_nxt import composition",
+                "composition.set_variant_color(self.vset, self.colorAttr, (0,0,1))"
             ]
         },
         "/OpenOrFind_hello/StageOpen_hello/Sphere_world/AddVariantSet_color/AddVariant_green/SetVariantSelection_green": {
@@ -384,14 +376,14 @@
                 }
             },
             "code": [
-                "self.vset.SetVariantSelection('${variant_name}')"
+                "from usd_for_nxt import composition",
+                "composition.select_variant(self.vset, self.variant_name)"
             ]
         },
         "/OpenOrFind_hello/StageOpen_hello/Sphere_world/AddVariantSet_color/AddVariant_green/SetVariantSelection_green/GetVariantEditContext_green": {
             "code": [
-                "with self.vset.GetVariantEditContext():",
-                "    self.colorAttr.Set([(0,1,0)])",
-                ""
+                "from usd_for_nxt import composition",
+                "composition.set_variant_color(self.vset, self.colorAttr, (0,1,0))"
             ]
         },
         "/OpenOrFind_hello/StageOpen_hello/Sphere_world/AddVariantSet_color/AddVariant_green/SetVariantSelection_red": {
@@ -406,7 +398,8 @@
                 }
             },
             "code": [
-                "self.vset.SetVariantSelection('${variant_name}')"
+                "from usd_for_nxt import composition",
+                "composition.select_variant(self.vset, self.variant_name)"
             ]
         },
         "/OpenOrFind_hello/StageOpen_hello/Sphere_world/AddVariantSet_color/AddVariant_green/SetVariantSelection_red/GetVariantEditContext_red": {
@@ -414,12 +407,9 @@
                 "colorAttr": {}
             },
             "code": [
-                "self.colorAttr = UsdGeom.Gprim.Get(self.stage, '${prim_name}').GetDisplayColorAttr()",
-                "self.colorAttr.Clear()",
-                "with self.vset.GetVariantEditContext():",
-                "    self.colorAttr.Set([(1,0,0)])",
-                "",
-                "    "
+                "from usd_for_nxt import composition",
+                "self.colorAttr = composition.clear_display_color(self.stage, self.prim_name)",
+                "composition.set_variant_color(self.vset, self.colorAttr, (1,0,0))"
             ]
         },
         "/OpenOrFind_hello/StageOpen_hello/Sphere_world/AddVariantSet_color/AddVariant_red": {
@@ -431,7 +421,8 @@
                 }
             },
             "code": [
-                "self.vset.AddVariant('${variant_name}')"
+                "from usd_for_nxt import composition",
+                "composition.add_variant(self.vset, self.variant_name)"
             ]
         }
     }
