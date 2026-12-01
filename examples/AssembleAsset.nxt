@@ -1,0 +1,46 @@
+{
+    "version": "1.17",
+    "alias": "Assemble and Validate Asset",
+    "meta_data": {
+        "positions": {
+            "/AssembleAsset": [
+                0,
+                0
+            ]
+        }
+    },
+    "nodes": {
+        "/": {
+            "child_order": [
+                "AssembleAsset"
+            ]
+        },
+        "/AssembleAsset": {
+            "start_point": true,
+            "attrs": {
+                "model_path": {
+                    "value": "${path::}/assets/Model.usda"
+                },
+                "look_path": {
+                    "value": ""
+                },
+                "asset_name": {
+                    "value": "DemoAsset"
+                },
+                "output_path": {
+                    "value": "${path::}/output/DemoAsset.usda"
+                }
+            },
+            "code": [
+                "import json",
+                "import runpy",
+                "from pathlib import Path",
+                "workflow = runpy.run_path(str(Path(r'${path::}').parent / 'asset_workflow.py'))",
+                "self.report = workflow['assemble_asset'](self.model_path, self.output_path, self.asset_name, self.look_path)",
+                "print(json.dumps(self.report, indent=2))",
+                "if self.report['errors']:",
+                "    raise RuntimeError('Asset validation failed. See the report above.')"
+            ]
+        }
+    }
+}
