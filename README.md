@@ -1,57 +1,70 @@
-# nxt_graphs_usd
+# UsdForNxt
 
-![Alt text](images/stageopen.PNG?raw=true "StageOpen")
+NXT graphs for working with OpenUSD stages, geometry, variants, metadata, and composition.
 
-## Overview
+## Quickstart
 
-A library of USD graphs/nodes for use inside NXT with some simple USD examples. 
+From the repository root, create and activate a Python 3.12 virtual environment.
 
-## Important Links
+**Windows PowerShell**
 
- - Please insure that you have both [NXT](https://nxt-dev.github.io/) and [USD](https://github.com/PixarAnimationStudios/USD) setup on your pc.
- - How to use the USD library nodes: [Example](Example.md) 
-
-## Coding guidelines for Python
-
-We are adopting the [PEP-8](https://www.python.org/dev/peps/pep-0008) style for Python Code with the following modification:
-* Mixed-case for variable and function names are allowed 
-
-____________________________________
-
-Supported Platforms
--------------------
-
-These graphs have been tested on Centos 7.7 and Windows 10
-
-Dependencies
-------------
-
-The following dependencies are required:
-
- - [Python](https://python.org) It is python 2.7 and 3.7 compatible.
- - Please see [NXT](https://nxt-dev.github.io/) and [USDs](https://github.com/PixarAnimationStudios/USD/blob/release/README.md) documentation for their dependencies.
-
-**usdview**
-
- - [PySide](http://wiki.qt.io/PySide) or [PySide2](http://wiki.qt.io/PySide2)
- - [PyOpenGL](https://pypi.python.org/pypi/PyOpenGL/)
-
-### Setup up NXT env with USD
-
-Making a nxt.sh for linux:
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
-#!/usr/bin/bash
 
-# PATH TO USD
-export PYTHONPATH="$PYTHONPATH:PATH/TO/USD/lib/python"
-export PATH="$PATH:PATH/TO/USD/bin"
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:PATH/TO/USD/lib"
-# NXT ROOTS
-export NXT_FILE_ROOTS="/path/too/work/space"
-# Run NXT
+**Linux**
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the headless dependencies and run the asset assembly graph.
+
+```sh
+python -m pip install -r requirements.txt
+python -c "import nxt; nxt.execute_graph('examples/AssembleAsset.nxt')"
+```
+
+The graph prints a JSON report and writes `examples/output/DemoAsset.usda`.
+Choose a new output filename to rerun the graph. Existing output files are protected.
+
+To use the visual editor, install it into the same environment, run `nxt ui`,
+open `examples/AssembleAsset.nxt`, and execute the **AssembleAsset** node.
+Adjust its model, look, asset name, and output attributes to use your own files.
+
+```sh
+python -m pip install -r requirements.txt nxt-editor==4.7.0
 nxt ui
 ```
 
-This can now be run in terminal: ``` ./nxt.sh ```
+The headless setup was verified on Linux with Python 3.12.
 
-For windows I add my usds paths to my windows path and pythonpath as instructed, then it to work as expected.
+## Assemble and validate a USD asset
+
+The example writes the asset prim, stage metadata, and relative references into
+the output root layer. The optional look reference is stronger than the model
+reference. Input stages need a valid default prim. Composition errors block
+output, while unexpected input units or up axis are reported as warnings.
+The graph does not rescale or reorient source geometry.
+
+Run the same workflow without NXT.
+
+```sh
+python asset_workflow.py examples/assets/Model.usda examples/output/CustomAsset.usda --name CustomAsset
+python asset_workflow.py examples/assets/BrokenModel.usda examples/output/Broken.usda
+```
+
+The second command reports a missing reference, exits with status 1, and leaves
+no output file.
+
+## Node library
+
+See [the node reference and original examples](Example.md). **OpenExisting**
+opens a USD layer and reports failure. **CreateNew** creates a stage.
+**OpenOrFind** retains the open-or-create behavior used by older graphs.
+
+The inspection and conversion nodes require the corresponding OpenUSD tools
+on PATH. For `usdview`, use a full OpenUSD build with imaging and its UI
+dependencies.

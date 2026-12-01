@@ -1,0 +1,2 @@
+nxt-core==0.21.2
+usd-core==26.11

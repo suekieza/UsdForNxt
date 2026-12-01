@@ -286,26 +286,12 @@
         "/UsdCat": {
             "start_point": false,
             "code": [
-                "import os",
-                "from sys import platform",
+                "import shutil",
                 "import subprocess",
-                "# PLEASE INSURE YOUR USD ENV IS SETUP: http://graphics.pixar.com/usd/docs/USD-Tutorials.html #",
-                "# USDCAT Docs: http://graphics.pixar.com/usd/docs/USD-Toolset.html#USDToolset-usdcat #",
-                "",
-                "# usage: usdcat [-h] [-o file] [--usdFormat usda|usdb|usdc] [-f]",
-                "#               [--mask PRIMPATH[,PRIMPATH...]]",
-                "#               inputFiles [inputFiles ...]",
-                "",
-                "if platform == \"linux\" or platform == \"linux2\":",
-                "    # linux",
-                "    os.system(\"msg='\\\"Press any key to continue...\\\"';gnome-terminal -e \\\"bash -c 'usdcat  ${USD_file};read -p $msg'\\\"\")",
-                "elif platform == \"darwin\":",
-                "    # OS X",
-                "    pass",
-                "elif platform == \"win32\":",
-                "    # Windows...",
-                "    cmd = 'start powershell -NoExit -Command \"usdcat  ${USD_file}\";Write-Host -NoNewLine \\'Press any key to continue...\\';$null = $Host.UI.RawUI.ReadKey(\\'NoEcho,IncludeKeyDown\\');exit'",
-                "    subprocess.Popen(cmd, shell=True)"
+                "executable = shutil.which('usdcat')",
+                "if executable is None:",
+                "    raise RuntimeError('usdcat was not found on PATH. Install the OpenUSD command-line tools.')",
+                "subprocess.run([executable, self.USD_file], check=True)"
             ]
         },
         "/UsdConvert": {
@@ -317,26 +303,12 @@
                 }
             },
             "code": [
-                "import os",
-                "from sys import platform",
-                "# PLEASE INSURE YOUR USD ENV IS SETUP: http://graphics.pixar.com/usd/docs/USD-Tutorials.html #",
-                "# USDCAT Docs: http://graphics.pixar.com/usd/docs/USD-Toolset.html#USDToolset-usdcat #",
-                "# usage: usdcat [-h] [-o file] [--usdFormat usda|usdb|usdc] [-f]",
-                "#               [--mask PRIMPATH[,PRIMPATH...]]",
-                "#               inputFiles [inputFiles ...]",
-                "# *** To convert your abc to usd and vice versa you need to complie your usd with the alembic flag turned on.***",
-                "# https://graphics.pixar.com/usd/docs/Alembic-USD-Plugin.html",
-                "",
-                "if platform == \"linux\" or platform == \"linux2\":",
-                "    # linux",
-                "    os.system(\"msg='\\\"Press any key to continue...\\\"';gnome-terminal -e \\\"bash -c 'usdcat ${USD_file} --out ${converted_file};read -p $msg'\\\"\")",
-                "elif platform == \"darwin\":",
-                "    # OS X",
-                "    pass",
-                "elif platform == \"win32\":",
-                "    # Windows..",
-                "    cmd = 'start powershell -NoExit -Command \"usdcat ${USD_file} --out ${converted_file}\";Write-Host -NoNewLine \\'Press any key to continue...\\';$null = $Host.UI.RawUI.ReadKey(\\'NoEcho,IncludeKeyDown\\');exit'",
-                "    subprocess.Popen(cmd, shell=True)    "
+                "import shutil",
+                "import subprocess",
+                "executable = shutil.which('usdcat')",
+                "if executable is None:",
+                "    raise RuntimeError('usdcat was not found on PATH. Install the OpenUSD command-line tools.')",
+                "subprocess.run([executable, '-o', self.converted_file, self.USD_file], check=True)"
             ]
         },
         "/UsdDiff": {
@@ -349,78 +321,37 @@
                 }
             },
             "code": [
-                "import os",
-                "from sys import platform",
-                "# PLEASE INSURE YOUR USD ENV IS SETUP: http://graphics.pixar.com/usd/docs/USD-Tutorials.html #",
-                "# USDCAT Docs: http://graphics.pixar.com/usd/docs/USD-Toolset.html#USDToolset-usddiff #",
-                "# ",
-                "# usage: usddiff [-h] [-n] [-f] files [files ...]",
-                "",
-                "if platform == \"linux\" or platform == \"linux2\":",
-                "    # linux",
-                "    os.system(\"msg='\\\"Press any key to continue...\\\"';gnome-terminal -e \\\"bash -c 'usddiff  ${USD_file} ${diff_file};read -p $msg'\\\"\")",
-                "elif platform == \"darwin\":",
-                "    # OS X",
-                "    pass",
-                "elif platform == \"win32\":",
-                "    # Windows..",
-                "    cmd = 'start powershell -NoExit -Command \"usddiff  ${USD_file} ${diff_file}\";Write-Host -NoNewLine \\'Press any key to continue...\\';$null = $Host.UI.RawUI.ReadKey(\\'NoEcho,IncludeKeyDown\\');exit'",
-                "    subprocess.Popen(cmd, shell=True)"
+                "import shutil",
+                "import subprocess",
+                "executable = shutil.which('usddiff')",
+                "if executable is None:",
+                "    raise RuntimeError('usddiff was not found on PATH. Install the OpenUSD command-line tools.')",
+                "result = subprocess.run([executable, '-n', self.USD_file, self.diff_file])",
+                "if result.returncode not in (0, 1):",
+                "    result.check_returncode()",
+                "self.different = result.returncode == 1"
             ]
         },
         "/UsdEdit": {
             "start_point": false,
             "code": [
-                "import os",
-                "from sys import platform",
-                "# PLEASE INSURE YOUR USD ENV IS SETUP: http://graphics.pixar.com/usd/docs/USD-Tutorials.html #",
-                "# USDCAT Docs: http://graphics.pixar.com/usd/docs/USD-Toolset.html#USDToolset-usdedit #",
-                "# ",
-                "# usage: usdedit [-h] [-n] [-f] usdFileName",
-                "",
-                "if platform == \"linux\" or platform == \"linux2\":",
-                "    # linux",
-                "    os.system(\"msg='\\\"Press any key to continue...\\\"';gnome-terminal -e \\\"bash -c 'usdedit  ${USD_file};read -p $msg'\\\"\")",
-                "elif platform == \"darwin\":",
-                "    # OS X",
-                "    pass",
-                "elif platform == \"win32\":",
-                "    # Windows...",
-                "    cmd = 'start powershell -NoExit -Command \"usdedit  ${USD_file}\";Write-Host -NoNewLine \\'Press any key to continue...\\';$null = $Host.UI.RawUI.ReadKey(\\'NoEcho,IncludeKeyDown\\');exit'",
-                "    subprocess.Popen(cmd, shell=True)",
-                ""
+                "import shutil",
+                "import subprocess",
+                "executable = shutil.which('usdedit')",
+                "if executable is None:",
+                "    raise RuntimeError('usdedit was not found on PATH. Install the OpenUSD command-line tools.')",
+                "self.process = subprocess.Popen([executable, self.USD_file])"
             ]
         },
         "/UsdView": {
             "start_point": false,
             "code": [
+                "import shutil",
                 "import subprocess",
-                "from sys import platform",
-                "# PLEASE INSURE YOUR USD ENV IS SETUP: http://graphics.pixar.com/usd/docs/USD-Tutorials.html #",
-                "# USDVIEW Docs: http://graphics.pixar.com/usd/docs/USD-Toolset.html#USDToolset-usdview #",
-                "",
-                "# usage: usdview",
-                "#        [-h] [--renderer {GL,Embree,Prman,HydraDisabled}]",
-                "#        [--select PRIMPATH] [--camera CAMERA] [--mask PRIMPATH[,PRIMPATH...]]",
-                "#        [--clearsettings] [--defaultsettings] [--norender] [--noplugins]",
-                "#        [--unloaded] [--timing] [--memstats {none,stage,stageAndImaging}]",
-                "#        [--numThreads NUMTHREADS] [--ff FIRSTFRAME] [--lf LASTFRAME]",
-                "#        [--cf CURRENTFRAME] [--complexity {low,medium,high,veryhigh}]",
-                "#        [--quitAfterStartup] [--sessionLayer SESSIONLAYER]",
-                "#        usdFile",
-                "",
-                "if platform == \"linux\" or platform == \"linux2\":",
-                "    # linux",
-                "    subprocess.Popen([\"usdview\", '${USD_file}'], stdout=subprocess.PIPE)",
-                "elif platform == \"darwin\":",
-                "    # OS X",
-                "    pass",
-                "elif platform == \"win32\":",
-                "    # Windows...",
-                "    subprocess.Popen('usdview ${USD_file}', stdout=subprocess.PIPE, shell=True)",
-                "",
-                "",
-                ""
+                "executable = shutil.which('usdview')",
+                "if executable is None:",
+                "    raise RuntimeError('usdview was not found on PATH. Install the OpenUSD command-line tools.')",
+                "self.process = subprocess.Popen([executable, self.USD_file])"
             ]
         }
     }

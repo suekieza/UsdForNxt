@@ -73,6 +73,10 @@
             "/print_stage": [
                 207.69647210388652,
                 1417.82880956868
+            ],
+            "/OpenExisting": [
+                0,
+                500
             ]
         }
     },
@@ -124,13 +128,16 @@
                 },
                 "prim": {
                     "comment": "Prim you want to get attribute from"
+                },
+                "value": {
+                    "comment": "Attribute value"
                 }
             },
             "code": [
-                "if self.myAttr = self.prim.GetAttribute('${attr_name}'):",
-                "    self.myAttr.Get()",
-                "else:",
-                "    print('myAttr was not defined/authored')"
+                "self.myAttr = self.prim.GetAttribute(self.attr_name)",
+                "if not self.myAttr:",
+                "    raise ValueError(f'Attribute {self.attr_name!r} was not found on {self.prim.GetPath()}')",
+                "self.value = self.myAttr.Get()"
             ]
         },
         "/GetDefaultPrim": {
@@ -142,10 +149,13 @@
                 },
                 "stage": {
                     "comment": "Stage you want to get default prim on"
+                },
+                "prim": {
+                    "comment": "Stage default prim"
                 }
             },
             "code": [
-                "self.stage.GetDefaultPrim('${name}')"
+                "self.prim = self.stage.GetDefaultPrim()"
             ]
         },
         "/GetPrimAtPath": {
@@ -234,16 +244,12 @@
                 }
             },
             "code": [
-                "if Usd.Stage.IsSupportedFile('${directory}'):",
-                "    self.root_layer = Sdf.Layer.FindOrOpen('${directory}')",
-                "    if not self.root_layer:",
-                "        if Sdf.Layer.GetLoadedLayers():",
-                "            for layer in Sdf.Layer.GetLoadedLayers():",
-                "                temp_stage = Usd.Stage.Open(layer)",
-                "                temp_stage = None",
-                "        self.root_layer = Sdf.Layer.CreateNew('${directory}')",
-                "else:",
-                "    print('File is not a supported type: ${directory}')"
+                "file_path = self.directory",
+                "if not Usd.Stage.IsSupportedFile(file_path):",
+                "    raise ValueError(f'Unsupported USD file: {file_path}')",
+                "self.root_layer = Sdf.Layer.FindOrOpen(file_path)",
+                "if not self.root_layer:",
+                "    self.root_layer = Sdf.Layer.CreateNew(file_path)"
             ]
         },
         "/RootLayerSave": {
@@ -285,10 +291,11 @@
                 }
             },
             "code": [
-                "if self.myAttr = self.prim.GetAttribute('${attr_name}'):",
-                "    self.myAttr.Set(${value})",
-                "else:",
-                "    print('myAttr was not defined/authored')"
+                "self.myAttr = self.prim.GetAttribute(self.attr_name)",
+                "if not self.myAttr:",
+                "    raise ValueError(f'Attribute {self.attr_name!r} was not found on {self.prim.GetPath()}')",
+                "if not self.myAttr.Set(self.value):",
+                "    raise ValueError(f'Could not set attribute {self.attr_name!r}')"
             ]
         },
         "/SetDefaultPrim": {
@@ -366,6 +373,41 @@
         "/print_stage": {
             "code": [
                 "print(self.stage.GetRootLayer().ExportToString())"
+            ]
+        },
+        "/OpenExisting": {
+            "attrs": {
+                "directory": {
+                    "comment": "Full path to your usd file on disk.",
+                    "type": "raw",
+                    "value": "${path}${name}.${type}"
+                },
+                "name": {
+                    "comment": "Name of usd file",
+                    "type": "raw",
+                    "value": "HelloWorld"
+                },
+                "path": {
+                    "comment": "Directory path",
+                    "type": "raw",
+                    "value": "./"
+                },
+                "root_layer": {
+                    "comment": "Returns self.stage"
+                },
+                "type": {
+                    "comment": "type of usd file (usd, usdc, usda, usdz)",
+                    "type": "raw",
+                    "value": "usda"
+                }
+            },
+            "code": [
+                "file_path = self.directory",
+                "if not Usd.Stage.IsSupportedFile(file_path):",
+                "    raise ValueError(f'Unsupported USD file: {file_path}')",
+                "self.root_layer = Sdf.Layer.FindOrOpen(file_path)",
+                "if not self.root_layer:",
+                "    raise ValueError(f'Could not open USD layer: {file_path}')"
             ]
         }
     }
