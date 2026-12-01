@@ -64,7 +64,8 @@
                 }
             },
             "code": [
-                "self.prim = self.stage.DefinePrim('${prim_name}', '${type_usdgeom}')"
+                "from usd_for_nxt import prims",
+                "self.prim = prims.define_prim(self.stage, self.prim_name, self.type_usdgeom)"
             ]
         },
         "/UsdView2": {

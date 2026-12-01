@@ -34,9 +34,7 @@
     },
     "nodes": {
         "/": {
-            "code": [
-                "from pxr import Usd, Sdf, UsdGeom, Kind"
-            ]
+            "code": []
         },
         "/ModelApi": {
             "attrs": {
@@ -44,7 +42,8 @@
                 "prim": {}
             },
             "code": [
-                "self.model = Usd.ModelAPI(self.prim)"
+                "from usd_for_nxt import prims",
+                "self.model = prims.model_api(self.prim)"
             ]
         },
         "/SetAssetIdentifier": {
@@ -56,8 +55,8 @@
                 "model": {}
             },
             "code": [
-                "self.model.SetAssetIdentifier('${asset_identifier}')",
-                ""
+                "from usd_for_nxt import prims",
+                "prims.set_asset_identifier(self.model, self.asset_identifier)"
             ]
         },
         "/SetAssetName": {
@@ -69,7 +68,8 @@
                 "model": {}
             },
             "code": [
-                "self.model.SetAssetName('${asset_name}')"
+                "from usd_for_nxt import prims",
+                "prims.set_asset_name(self.model, self.asset_name)"
             ]
         },
         "/SetAssetVersion": {
@@ -81,8 +81,8 @@
                 "model": {}
             },
             "code": [
-                "self.model.SetAssetVersion('${asset_version}')",
-                ""
+                "from usd_for_nxt import prims",
+                "prims.set_asset_version(self.model, self.asset_version)"
             ]
         },
         "/SetKind": {
@@ -94,7 +94,8 @@
                 "model": {}
             },
             "code": [
-                "self.model.SetKind(${kind})"
+                "from usd_for_nxt import prims",
+                "prims.set_kind(self.model, self.kind)"
             ]
         },
         "/SetPayloadAssetDependencies": {
@@ -106,8 +107,8 @@
                 "model": {}
             },
             "code": [
-                "for path in ${asset_paths}:",
-                "    self.model.SetPayloadAssetDependencies(Sdf.AssetPathArray([Sdf.AssetPath(path)]))"
+                "from usd_for_nxt import prims",
+                "prims.set_payload_dependencies(self.model, self.asset_paths)"
             ]
         }
     }

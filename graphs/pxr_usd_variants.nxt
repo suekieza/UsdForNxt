@@ -37,7 +37,8 @@
                 }
             },
             "code": [
-                "self.vset.AddVariant('${variant_name}')"
+                "from usd_for_nxt import composition",
+                "composition.add_variant(self.vset, self.variant_name)"
             ]
         },
         "/AddVariantSet": {
@@ -55,19 +56,22 @@
                 }
             },
             "code": [
-                "self.vset = self.prim.GetVariantSets().AddVariantSet('${variant_set_name}')"
+                "from usd_for_nxt import composition",
+                "self.vset = composition.add_variant_set(self.prim, self.variant_set_name)"
             ]
         },
         "/GetVariantEditContext": {
             "attrs": {
                 "vset": {
                     "comment": "varaint set you want to edit context of"
+                },
+                "edit_context": {
+                    "comment": "Use this context to author opinions in the selected variant."
                 }
             },
             "code": [
-                "with self.vset.GetVariantEditContext():",
-                "    # example: colorAttr.Set([(1,0,0)])",
-                "    # Add own code into this block"
+                "from usd_for_nxt import composition",
+                "self.edit_context = composition.variant_edit_context(self.vset)"
             ]
         },
         "/SetVariantSelection": {
@@ -82,7 +86,8 @@
                 }
             },
             "code": [
-                "self.vset.SetVariantSelection('${variant_name}')"
+                "from usd_for_nxt import composition",
+                "composition.select_variant(self.vset, self.variant_name)"
             ]
         }
     }

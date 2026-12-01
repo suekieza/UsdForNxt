@@ -64,16 +64,8 @@
                 }
             },
             "code": [
-                "if Usd.Stage.IsSupportedFile('${directory}'):",
-                "    self.payload_layer = Sdf.Layer.FindOrOpen('${directory}')",
-                "    if not self.payload_layer:",
-                "        if Sdf.Layer.GetLoadedLayers():",
-                "            for layer in Sdf.Layer.GetLoadedLayers():",
-                "                temp_stage = Usd.Stage.Open(layer)",
-                "                temp_stage = None",
-                "        self.payload_layer = Sdf.Layer.CreateNew('${directory}')",
-                "else:",
-                "    print('File is not a supported type: ${directory}')"
+                "from usd_for_nxt import stages",
+                "self.payload_layer = stages.open_layer(self.directory, create=True, strict=False)"
             ]
         },
         "/OpenOrFind_Payload/StageOpen_Payload": {
@@ -86,7 +78,8 @@
                 }
             },
             "code": [
-                "self.pay_stage = Usd.Stage.Open(self.payload_layer)"
+                "from usd_for_nxt import stages",
+                "self.pay_stage = stages.open_stage(self.payload_layer)"
             ]
         },
         "/OpenOrFind_Payload/StageOpen_Payload/AddPayload": {
@@ -98,9 +91,8 @@
                 }
             },
             "code": [
-                "self.payload = self.prim.GetPayloads().AddPayload(assetPath=self.pay_stage.GetRootLayer().identifier,",
-                "                                                  primPath=self.prim.GetPath(),",
-                "                                                  position=Usd.ListPosition${position}OfPrependList)"
+                "from usd_for_nxt import composition",
+                "self.payload = composition.add_payload(self.prim, self.pay_stage, self.position)"
             ]
         },
         "/OpenOrFind_Sublayer": {
@@ -130,16 +122,8 @@
                 }
             },
             "code": [
-                "if Usd.Stage.IsSupportedFile('${directory}'):",
-                "    self.sub_layer = Sdf.Layer.FindOrOpen('${directory}')",
-                "    if not self.sub_layer:",
-                "        if Sdf.Layer.GetLoadedLayers():",
-                "            for layer in Sdf.Layer.GetLoadedLayers():",
-                "                temp_stage = Usd.Stage.Open(layer)",
-                "                temp_stage = None",
-                "        self.sub_layer = Sdf.Layer.CreateNew('${directory}')",
-                "else:",
-                "    print('File is not a supported type: ${directory}')"
+                "from usd_for_nxt import stages",
+                "self.sub_layer = stages.open_layer(self.directory, create=True, strict=False)"
             ]
         },
         "/OpenOrFind_Sublayer/StageOpen": {
@@ -152,16 +136,14 @@
                 }
             },
             "code": [
-                "self.sub_stage = Usd.Stage.Open(self.sub_layer)"
+                "from usd_for_nxt import stages",
+                "self.sub_stage = stages.open_stage(self.sub_layer)"
             ]
         },
         "/OpenOrFind_Sublayer/StageOpen/AddSublayer": {
             "code": [
-                "if not self.stage.HasLocalLayer(self.sub_layer):",
-                "    self.root_layer.subLayerPaths.append(self.sub_stage.GetRootLayer().identifier)",
-                "else:",
-                "    print('Does {} Hava {} as a local Layer? {}.'.format(self.stage, self.sub_layer, self.stage.HasLocalLayer(self.sub_layer)))",
-                ""
+                "from usd_for_nxt import composition",
+                "composition.add_sublayer(self.stage, self.root_layer, self.sub_layer)"
             ]
         },
         "/OpenOrFind_ref": {
@@ -195,16 +177,8 @@
                 }
             },
             "code": [
-                "if Usd.Stage.IsSupportedFile('${directory}'):",
-                "    self.reference_layer = Sdf.Layer.FindOrOpen('${directory}')",
-                "    if not self.reference_layer:",
-                "        if Sdf.Layer.GetLoadedLayers():",
-                "            for layer in Sdf.Layer.GetLoadedLayers():",
-                "                temp_stage = Usd.Stage.Open(layer)",
-                "                temp_stage = None",
-                "        self.reference_layer = Sdf.Layer.CreateNew('${directory}')",
-                "else:",
-                "    print('File is not a supported type: ${directory}')"
+                "from usd_for_nxt import stages",
+                "self.reference_layer = stages.open_layer(self.directory, create=True, strict=False)"
             ]
         },
         "/OpenOrFind_ref/StageOpen_ref": {
@@ -218,7 +192,8 @@
                 }
             },
             "code": [
-                "self.ref_stage = Usd.Stage.Open(self.reference_layer)"
+                "from usd_for_nxt import stages",
+                "self.ref_stage = stages.open_stage(self.reference_layer)"
             ]
         },
         "/OpenOrFind_ref/StageOpen_ref/AddReference": {
@@ -232,9 +207,8 @@
                 }
             },
             "code": [
-                "self.reference = self.prim.GetReferences().AddReference(assetPath=self.ref_stage.GetRootLayer().identifier,",
-                "                                                        primPath=self.prim.GetPath(),",
-                "                                                        position=Usd.ListPosition${position}OfPrependList)"
+                "from usd_for_nxt import composition",
+                "self.reference = composition.add_reference(self.prim, self.ref_stage, self.position)"
             ]
         }
     }

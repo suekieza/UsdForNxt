@@ -77,7 +77,8 @@
                 }
             },
             "code": [
-                "self.basis_curves = UsdGeom.BasisCurves.Define(self.stage, '${prim_name}')"
+                "from usd_for_nxt import prims",
+                "self.basis_curves = prims.define_geometry(self.stage, self.prim_name, 'BasisCurves')"
             ]
         },
         "/Capsule": {
@@ -95,7 +96,8 @@
                 }
             },
             "code": [
-                "self.capsule = UsdGeom.Capsule.Define(self.stage, '${prim_name}')"
+                "from usd_for_nxt import prims",
+                "self.capsule = prims.define_geometry(self.stage, self.prim_name, 'Capsule')"
             ]
         },
         "/Cone": {
@@ -113,7 +115,8 @@
                 }
             },
             "code": [
-                "self.cone = UsdGeom.Cone.Define(self.stage, '${prim_name}')"
+                "from usd_for_nxt import prims",
+                "self.cone = prims.define_geometry(self.stage, self.prim_name, 'Cone')"
             ]
         },
         "/Cube": {
@@ -131,7 +134,8 @@
                 }
             },
             "code": [
-                "self.cube = UsdGeom.Cube.Define(self.stage, '${prim_name}')"
+                "from usd_for_nxt import prims",
+                "self.cube = prims.define_geometry(self.stage, self.prim_name, 'Cube')"
             ]
         },
         "/Cylinder": {
@@ -149,7 +153,8 @@
                 }
             },
             "code": [
-                "self.cylinder = UsdGeom.Cylinder.Define(self.stage, '${prim_name}')"
+                "from usd_for_nxt import prims",
+                "self.cylinder = prims.define_geometry(self.stage, self.prim_name, 'Cylinder')"
             ]
         },
         "/DefinePrim": {
@@ -172,7 +177,8 @@
                 }
             },
             "code": [
-                "self.prim = self.stage.DefinePrim('${prim_name}', '${type_usdgeom}')"
+                "from usd_for_nxt import prims",
+                "self.prim = prims.define_prim(self.stage, self.prim_name, self.type_usdgeom)"
             ]
         },
         "/Mesh": {
@@ -190,7 +196,8 @@
                 }
             },
             "code": [
-                "self.mesh = UsdGeom.Mesh.Define(self.stage, '${prim_name}')"
+                "from usd_for_nxt import prims",
+                "self.mesh = prims.define_geometry(self.stage, self.prim_name, 'Mesh')"
             ]
         },
         "/NurbsCurves": {
@@ -208,7 +215,8 @@
                 }
             },
             "code": [
-                "self.nurbs_curves = UsdGeom.NurbsCurves.Define(self.stage, '${prim_name}')"
+                "from usd_for_nxt import prims",
+                "self.nurbs_curves = prims.define_geometry(self.stage, self.prim_name, 'NurbsCurves')"
             ]
         },
         "/NurbsPatch": {
@@ -226,7 +234,8 @@
                 }
             },
             "code": [
-                "self.nurbs_patch = UsdGeom.NurbsPatch.Define(self.stage, '${prim_name}')"
+                "from usd_for_nxt import prims",
+                "self.nurbs_patch = prims.define_geometry(self.stage, self.prim_name, 'NurbsPatch')"
             ]
         },
         "/Points": {
@@ -244,7 +253,8 @@
                 }
             },
             "code": [
-                "self.points = UsdGeom.Points.Define(self.stage, '${prim_name}')"
+                "from usd_for_nxt import prims",
+                "self.points = prims.define_geometry(self.stage, self.prim_name, 'Points')"
             ]
         },
         "/Purpose": {
@@ -257,8 +267,8 @@
                 }
             },
             "code": [
-                "purpose = self.prim.CreatePurposeAttr()",
-                "purpose.Set(UsdGeom.Tokens.${purpose_type})"
+                "from usd_for_nxt import prims",
+                "prims.set_purpose(self.prim, self.purpose_type)"
             ]
         },
         "/Sphere": {
@@ -277,7 +287,8 @@
                 }
             },
             "code": [
-                "self.sphere = UsdGeom.Sphere.Define(self.stage, '${prim_name}')"
+                "from usd_for_nxt import prims",
+                "self.sphere = prims.define_geometry(self.stage, self.prim_name, 'Sphere')"
             ]
         },
         "/Xform": {
@@ -295,7 +306,8 @@
                 }
             },
             "code": [
-                "self.Xform = UsdGeom.Xform.Define(self.stage, '${prim_name}')"
+                "from usd_for_nxt import prims",
+                "self.Xform = prims.define_geometry(self.stage, self.prim_name, 'Xform')"
             ]
         }
     }

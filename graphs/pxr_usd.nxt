@@ -82,9 +82,7 @@
     },
     "nodes": {
         "/": {
-            "code": [
-                "from pxr import Usd, Sdf, UsdGeom"
-            ]
+            "code": []
         },
         "/CreateNew": {
             "attrs": {
@@ -113,7 +111,8 @@
                 }
             },
             "code": [
-                "self.stage = Usd.Stage.CreateNew('${directory}')"
+                "from usd_for_nxt import stages",
+                "self.stage = stages.create_stage(self.directory)"
             ]
         },
         "/GetAttribute": {
@@ -134,10 +133,8 @@
                 }
             },
             "code": [
-                "self.myAttr = self.prim.GetAttribute(self.attr_name)",
-                "if not self.myAttr:",
-                "    raise ValueError(f'Attribute {self.attr_name!r} was not found on {self.prim.GetPath()}')",
-                "self.value = self.myAttr.Get()"
+                "from usd_for_nxt import prims",
+                "self.myAttr, self.value = prims.read_attribute(self.prim, self.attr_name)"
             ]
         },
         "/GetDefaultPrim": {
@@ -155,7 +152,8 @@
                 }
             },
             "code": [
-                "self.prim = self.stage.GetDefaultPrim()"
+                "from usd_for_nxt import stages",
+                "self.prim = stages.get_default_prim(self.stage)"
             ]
         },
         "/GetPrimAtPath": {
@@ -173,7 +171,8 @@
                 }
             },
             "code": [
-                "self.prim = self.stage.GetPrimAtPath('${prim_path}')"
+                "from usd_for_nxt import stages",
+                "self.prim = stages.get_prim(self.stage, self.prim_path)"
             ]
         },
         "/GetPropertyNames": {
@@ -186,8 +185,8 @@
                 }
             },
             "code": [
-                "self.property_names = self.prim.GetPropertyNames()",
-                "# print(property_names)"
+                "from usd_for_nxt import prims",
+                "self.property_names = prims.property_names(self.prim)"
             ]
         },
         "/GetStageAxis": {
@@ -196,7 +195,8 @@
                 "stage_axis": {}
             },
             "code": [
-                "self.stage_axis = UsdGeom.GetStageUpAxis(self.stage)"
+                "from usd_for_nxt import stages",
+                "self.stage_axis = stages.get_axis(self.stage)"
             ]
         },
         "/GetStageMetersPerUnit": {
@@ -205,7 +205,8 @@
                 "stage_units": {}
             },
             "code": [
-                "self.stage_units = UsdGeom.GetStageMetersPerUnit(self.stage)"
+                "from usd_for_nxt import stages",
+                "self.stage_units = stages.get_meters_per_unit(self.stage)"
             ]
         },
         "/HasStageMetersPerUnit": {
@@ -214,7 +215,8 @@
                 "stage_has_units": {}
             },
             "code": [
-                "self.stage_has_units = UsdGeom.HasAuthoredMetersPerUnit(self.stage)"
+                "from usd_for_nxt import stages",
+                "self.stage_has_units = stages.has_authored_units(self.stage)"
             ]
         },
         "/OpenOrFind": {
@@ -244,12 +246,8 @@
                 }
             },
             "code": [
-                "file_path = self.directory",
-                "if not Usd.Stage.IsSupportedFile(file_path):",
-                "    raise ValueError(f'Unsupported USD file: {file_path}')",
-                "self.root_layer = Sdf.Layer.FindOrOpen(file_path)",
-                "if not self.root_layer:",
-                "    self.root_layer = Sdf.Layer.CreateNew(file_path)"
+                "from usd_for_nxt import stages",
+                "self.root_layer = stages.open_layer(self.directory, create=True)"
             ]
         },
         "/RootLayerSave": {
@@ -259,7 +257,8 @@
                 }
             },
             "code": [
-                "self.stage.GetRootLayer().Save()",
+                "from usd_for_nxt import stages",
+                "stages.save_root_layer(self.stage)",
                 "self.stage = None"
             ]
         },
@@ -268,7 +267,8 @@
                 "root_path": {}
             },
             "code": [
-                "self.root_path = Sdf.Path.absoluteRootPath"
+                "from usd_for_nxt import stages",
+                "self.root_path = stages.root_path()"
             ]
         },
         "/SetAttribute": {
@@ -291,11 +291,8 @@
                 }
             },
             "code": [
-                "self.myAttr = self.prim.GetAttribute(self.attr_name)",
-                "if not self.myAttr:",
-                "    raise ValueError(f'Attribute {self.attr_name!r} was not found on {self.prim.GetPath()}')",
-                "if not self.myAttr.Set(self.value):",
-                "    raise ValueError(f'Could not set attribute {self.attr_name!r}')"
+                "from usd_for_nxt import prims",
+                "self.myAttr = prims.write_attribute(self.prim, self.attr_name, self.value)"
             ]
         },
         "/SetDefaultPrim": {
@@ -310,7 +307,8 @@
                 }
             },
             "code": [
-                "self.stage.SetDefaultPrim(self.prim)"
+                "from usd_for_nxt import stages",
+                "stages.set_default_prim(self.stage, self.prim)"
             ]
         },
         "/SetStageAxis": {
@@ -323,7 +321,8 @@
                 "stage_axis": {}
             },
             "code": [
-                "self.stage_axis = UsdGeom.SetStageUpAxis(self.stage, UsdGeom.Tokens.${axis})"
+                "from usd_for_nxt import stages",
+                "self.stage_axis = stages.set_axis(self.stage, self.axis)"
             ]
         },
         "/SetStageMetersPerUnit": {
@@ -336,7 +335,8 @@
                 "stage_units": {}
             },
             "code": [
-                "self.stage_units = UsdGeom.SetStageMetersPerUnit(self.stage, ${meters})"
+                "from usd_for_nxt import stages",
+                "self.stage_units = stages.set_meters_per_unit(self.stage, self.meters)"
             ]
         },
         "/StageOpen": {
@@ -367,12 +367,14 @@
                 }
             },
             "code": [
-                "self.stage = Usd.Stage.Open(self.root_layer)"
+                "from usd_for_nxt import stages",
+                "self.stage = stages.open_stage(self.root_layer)"
             ]
         },
         "/print_stage": {
             "code": [
-                "print(self.stage.GetRootLayer().ExportToString())"
+                "from usd_for_nxt import stages",
+                "stages.print_root_layer(self.stage)"
             ]
         },
         "/OpenExisting": {
@@ -402,12 +404,8 @@
                 }
             },
             "code": [
-                "file_path = self.directory",
-                "if not Usd.Stage.IsSupportedFile(file_path):",
-                "    raise ValueError(f'Unsupported USD file: {file_path}')",
-                "self.root_layer = Sdf.Layer.FindOrOpen(file_path)",
-                "if not self.root_layer:",
-                "    raise ValueError(f'Could not open USD layer: {file_path}')"
+                "from usd_for_nxt import stages",
+                "self.root_layer = stages.open_layer(self.directory)"
             ]
         }
     }

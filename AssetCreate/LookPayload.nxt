@@ -88,9 +88,8 @@
         },
         "/OpenOrFind_Payload2/StageOpen_Payload/AddPayload": {
             "code": [
-                "self.payload = STAGE.prim_model.GetPayloads().AddPayload(assetPath=self.pay_stage.GetRootLayer().identifier,",
-                "                                                  primPath=STAGE.prim_model.GetPath(),",
-                "                                                  position=Usd.ListPosition${position}OfPrependList)"
+                "from usd_for_nxt import composition",
+                "self.payload = composition.add_payload(STAGE.prim_model, self.pay_stage, self.position)"
             ]
         },
         "/OpenOrFind_Payload22": {
@@ -112,17 +111,9 @@
                 }
             },
             "code": [
-                "if Usd.Stage.IsSupportedFile('${directory}'):",
-                "    self.payload_layer_look = Sdf.Layer.FindOrOpen('${directory}')",
-                "    if not self.payload_layer_look:",
-                "        if Sdf.Layer.GetLoadedLayers():",
-                "            for layer in Sdf.Layer.GetLoadedLayers():",
-                "                temp_stage = Usd.Stage.Open(layer)",
-                "                temp_stage = None",
-                "        self.payload_layer_look = Sdf.Layer.CreateNew('${directory}')",
-                "    STAGE.payload_layer_look = self.payload_layer_look",
-                "else:",
-                "    print('File is not a supported type: ${directory}')"
+                "from usd_for_nxt import stages",
+                "self.payload_layer_look = stages.open_layer(self.directory, create=True, strict=False)",
+                "STAGE.payload_layer_look = self.payload_layer_look"
             ]
         },
         "/OpenOrFind_Payload22/StageOpen_Payload": {
@@ -136,7 +127,8 @@
                 }
             },
             "code": [
-                "self.pay_stage_look = Usd.Stage.Open(self.payload_layer_look)",
+                "from usd_for_nxt import stages",
+                "self.pay_stage_look = stages.open_stage(self.payload_layer_look)",
                 "STAGE.pay_stage_look = self.pay_stage_look"
             ]
         },
@@ -147,11 +139,8 @@
                 }
             },
             "code": [
-                "print('IDENTIFIER: ', self.pay_stage_look.GetRootLayer().identifier)",
-                "print('Prim Path: ', STAGE.prim.GetPath())",
-                "self.payload = STAGE.prim_look.GetPayloads().AddPayload(assetPath=self.pay_stage_look.GetRootLayer().identifier,",
-                "                                                  primPath=STAGE.prim_look.GetPath(),",
-                "                                                  position=Usd.ListPosition${position}OfPrependList)"
+                "from usd_for_nxt import composition",
+                "self.payload = composition.add_payload(STAGE.prim_look, self.pay_stage_look, self.position)"
             ]
         },
         "/OpenOrFind_Payload22/StageOpen_Payload/DefinePrim2": {
@@ -165,7 +154,8 @@
                 }
             },
             "code": [
-                "self.prim_look = STAGE.stage.DefinePrim('${prim_name_look}', '${type_usdgeom}')",
+                "from usd_for_nxt import prims",
+                "self.prim_look = prims.define_prim(STAGE.stage, self.prim_name_look, self.type_usdgeom)",
                 "STAGE.prim_look = self.prim_look"
             ]
         },
@@ -177,14 +167,15 @@
                 "prim_geom": {}
             },
             "code": [
-                "self.prim_geom = self.sub_stage.DefinePrim('${prim_name}', '${type_usdgeom}')",
-                "STAGE.prim_geom = self.prim_geom",
-                ""
+                "from usd_for_nxt import prims",
+                "self.prim_geom = prims.define_prim(self.sub_stage, self.prim_name, self.type_usdgeom)",
+                "STAGE.prim_geom = self.prim_geom"
             ]
         },
         "/OpenOrFind_Sublayer2/StageOpen/DefinePrim_CreateAsset2/ModelApi2": {
             "code": [
-                "self.model = Usd.ModelAPI(self.prim_geom)"
+                "from usd_for_nxt import prims",
+                "self.model = prims.model_api(self.prim_geom)"
             ]
         },
         "/OpenOrFind_Sublayer22/StageOpen/DefinePrim_CreateAsset2": {
@@ -195,14 +186,15 @@
                 "prim_uv": {}
             },
             "code": [
-                "self.prim_uv = self.sub_stage_uv.OverridePrim('${prim_name_geo}')",
-                "STAGE.prim_uv = self.prim_uv",
-                ""
+                "from usd_for_nxt import prims",
+                "self.prim_uv = prims.override_prim(self.sub_stage_uv, self.prim_name_geo)",
+                "STAGE.prim_uv = self.prim_uv"
             ]
         },
         "/OpenOrFind_Sublayer22/StageOpen/DefinePrim_CreateAsset2/ModelApi2": {
             "code": [
-                "self.model = Usd.ModelAPI(self.prim_uv)"
+                "from usd_for_nxt import prims",
+                "self.model = prims.model_api(self.prim_uv)"
             ]
         },
         "/RootLayerSave2": {
@@ -221,7 +213,8 @@
                 }
             },
             "code": [
-                "STAGE.pay_stage_look.GetRootLayer().Save()",
+                "from usd_for_nxt import stages",
+                "stages.save_root_layer(STAGE.pay_stage_look)",
                 "STAGE.pay_stage_look = None"
             ]
         }

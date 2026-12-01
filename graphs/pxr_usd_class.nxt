@@ -31,7 +31,8 @@
                 "specialize_prim": {}
             },
             "code": [
-                "self.prim.GetSpecializes().AddSpecialize(self.specialize_prim.GetPath())"
+                "from usd_for_nxt import prims",
+                "prims.add_specialize(self.prim, self.specialize_prim)"
             ]
         },
         "/CreateClass": {
@@ -45,7 +46,8 @@
                 "stage": {}
             },
             "code": [
-                "self.class_prim = self.stage.CreateClassPrim(self.root_path.AppendChild('${class_name}'))"
+                "from usd_for_nxt import prims",
+                "self.class_prim = prims.create_class(self.stage, self.root_path, self.class_name)"
             ]
         },
         "/InheriteClass": {
@@ -54,7 +56,8 @@
                 "prim": {}
             },
             "code": [
-                "self.prim.GetInherits().AddInherit(self.class_prim.GetPath())"
+                "from usd_for_nxt import prims",
+                "prims.add_inherit(self.prim, self.class_prim)"
             ]
         },
         "/RemoveSpecializer": {
@@ -63,7 +66,8 @@
                 "specialize_prim": {}
             },
             "code": [
-                "self.prim.GetSpecializes().RemoveSpecialize(self.specialize_prim.GetPath())"
+                "from usd_for_nxt import prims",
+                "prims.remove_specialize(self.prim, self.specialize_prim)"
             ]
         }
     }

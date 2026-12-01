@@ -47,14 +47,7 @@
                     "value": "${path::}/foo.usda"
                 }
             },
-            "code": [
-                "from pxr import Usd, Sdf, UsdGeom, Kind",
-                "try:",
-                "  del Sdf",
-                "except NameError:",
-                "  pass",
-                "from pxr import Sdf"
-            ]
+            "code": []
         },
         "/ListModules": {
             "start_point": false
@@ -76,22 +69,15 @@
                 }
             },
             "code": [
-                "if Usd.Stage.IsSupportedFile('${directory}'):",
-                "    self.root_layer = Sdf.Layer.FindOrOpen('${directory}')",
-                "    if not self.root_layer:",
-                "        if Sdf.Layer.GetLoadedLayers():",
-                "            for layer in Sdf.Layer.GetLoadedLayers():",
-                "                temp_stage = Usd.Stage.Open(layer)",
-                "                temp_stage = None",
-                "        self.root_layer = Sdf.Layer.CreateNew('${directory}')",
-                "else:",
-                "    print('File is not a supported type: ${directory}')"
+                "from usd_for_nxt import stages",
+                "self.root_layer = stages.open_layer(self.directory, create=True, strict=False)"
             ]
         },
         "/OpenOrFind_CreateAsset/StageOpen_CreateAsset": {
             "instance": "/StageOpen",
             "code": [
-                "self.stage = Usd.Stage.Open(self.root_layer)",
+                "from usd_for_nxt import stages",
+                "self.stage = stages.open_stage(self.root_layer)",
                 "STAGE.stage = self.stage"
             ]
         },
@@ -104,7 +90,8 @@
                 }
             },
             "code": [
-                "STAGE.stage.GetRootLayer().Save()",
+                "from usd_for_nxt import stages",
+                "stages.save_root_layer(STAGE.stage)",
                 "STAGE.stage = None"
             ]
         }

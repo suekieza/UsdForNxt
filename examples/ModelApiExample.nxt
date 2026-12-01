@@ -178,7 +178,8 @@
                 }
             },
             "code": [
-                "self.model.SetAssetName('${asset_name}')"
+                "from usd_for_nxt import prims",
+                "prims.set_asset_name(self.model, self.asset_name)"
             ]
         },
         "/OpenOrFind2/StageOpen3/DefinePrim2/ModelApi2/SetKind2": {
