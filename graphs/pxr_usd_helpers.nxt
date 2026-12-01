@@ -21,6 +21,14 @@
             "/ListModules": [
                 2982.850671172257,
                 -33.181594117255784
+            ],
+            "/InspectPrimStack": [
+                1000,
+                0
+            ],
+            "/ReportCompositionErrors": [
+                1000,
+                100
             ]
         }
     },
@@ -88,6 +96,34 @@
             "code": [
                 "from usd_for_nxt import inspection",
                 "inspection.list_module_members(self.module)"
+            ]
+        },
+        "/InspectPrimStack": {
+            "attrs": {
+                "prim": {
+                    "comment": "Composed Usd.Prim"
+                },
+                "prim_stack": {
+                    "comment": "Contributing prim specs in strength order"
+                }
+            },
+            "code": [
+                "from usd_for_nxt import inspection",
+                "self.prim_stack = inspection.inspect_prim_stack(self.prim)"
+            ]
+        },
+        "/ReportCompositionErrors": {
+            "attrs": {
+                "stage": {
+                    "comment": "USD stage"
+                },
+                "errors": {
+                    "comment": "Composition error messages"
+                }
+            },
+            "code": [
+                "from usd_for_nxt import inspection",
+                "self.errors = inspection.report_composition_errors(self.stage)"
             ]
         }
     }

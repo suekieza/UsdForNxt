@@ -137,3 +137,29 @@ Then simple execute from selected:
     - Please see [AuthorVariants](https://graphics.pixar.com/usd/docs/Authoring-Variants.html) from pixar.
 
 ![Alt text](images/authoringvariants.png?raw=true "HelloWorldRedux")
+
+## Author and inspect a layer override
+
+The [example graph](examples/AuthorLayerOverride.nxt) composes a model into
+`Asset.usda` and authors `invisible` on `/Asset/geom` in `Overrides.usda`.
+The override is a local sublayer opinion, so it takes precedence over the
+referenced model. The graph saves both layers and prints the contributing
+prim specs in strength order along with any composition errors.
+
+Install the editable Python package and dependencies as shown in the
+[quickstart](README.md#quickstart), then run from the repository root:
+
+```sh
+python -c "import nxt; nxt.execute_graph('examples/AuthorLayerOverride.nxt')"
+```
+
+By default the example writes to `examples/output/edit-target/`. Set
+`output_dir` on **CreateAssetStage** to a fresh directory for another run.
+
+| Graph layer | Nodes | Behavior |
+| --- | --- | --- |
+| Core USD | `GetEditTarget`, `SetEditTarget`, `SaveLayer` | Read the current target, switch to a local layer, or save a specific file-backed layer. The switch persists on the stage. |
+| Core USD | `CreateAttribute` | Create an attribute of a named USD type at the current edit target. Use `SetAttribute` to author its value. |
+| Geometry | `SetVisibilityInLayer` | Author visibility in a local layer and restore the preceding edit target when the operation exits. |
+| Layers | `AddSublayerPath`, `AddReferencePath`, `AddPayloadPath` | Author an asset path directly. Relative arcs resolve from their authoring layer. An empty source prim path uses the referenced or payload asset's default prim. |
+| Helpers | `InspectPrimStack`, `ReportCompositionErrors` | List contributing prim specs and inspect errors on the stage as currently composed. |

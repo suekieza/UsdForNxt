@@ -57,6 +57,10 @@
             "/Xform": [
                 925.9135073366447,
                 622.1437762230452
+            ],
+            "/SetVisibilityInLayer": [
+                1000,
+                0
             ]
         }
     },
@@ -308,6 +312,30 @@
             "code": [
                 "from usd_for_nxt import prims",
                 "self.Xform = prims.define_geometry(self.stage, self.prim_name, 'Xform')"
+            ]
+        },
+        "/SetVisibilityInLayer": {
+            "attrs": {
+                "stage": {
+                    "comment": "USD stage"
+                },
+                "layer": {
+                    "comment": "Local Sdf.Layer to edit"
+                },
+                "prim": {
+                    "comment": "Destination imageable prim"
+                },
+                "attribute": {
+                    "comment": "Authored visibility attribute"
+                },
+                "visibility": {
+                    "value": "invisible",
+                    "comment": "inherited or invisible"
+                }
+            },
+            "code": [
+                "from usd_for_nxt import prims",
+                "self.attribute = prims.set_visibility_in_layer(self.stage, self.layer, self.prim, self.visibility)"
             ]
         }
     }

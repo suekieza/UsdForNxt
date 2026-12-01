@@ -33,6 +33,18 @@
             "/StageOpen2": [
                 320,
                 0
+            ],
+            "/AddSublayerPath": [
+                1000,
+                0
+            ],
+            "/AddReferencePath": [
+                1000,
+                100
+            ],
+            "/AddPayloadPath": [
+                1000,
+                200
             ]
         }
     },
@@ -209,6 +221,69 @@
             "code": [
                 "from usd_for_nxt import composition",
                 "self.reference = composition.add_reference(self.prim, self.ref_stage, self.position)"
+            ]
+        },
+        "/AddSublayerPath": {
+            "attrs": {
+                "layer": {
+                    "comment": "Parent Sdf.Layer"
+                },
+                "asset_path": {
+                    "comment": "Sublayer path as authored"
+                },
+                "added": {
+                    "comment": "Whether a new entry was added"
+                },
+                "index": {
+                    "value": "None",
+                    "comment": "Index in strongest-to-weakest order. None appends."
+                }
+            },
+            "code": [
+                "from usd_for_nxt import composition",
+                "self.added = composition.add_sublayer_path(self.layer, self.asset_path, self.index)"
+            ]
+        },
+        "/AddReferencePath": {
+            "attrs": {
+                "prim": {
+                    "comment": "Destination Usd.Prim"
+                },
+                "asset_path": {
+                    "comment": "External asset path as authored"
+                },
+                "added": {
+                    "comment": "Whether USD accepted the edit"
+                },
+                "source_prim_path": {
+                    "value": "",
+                    "comment": "Absolute source prim path. Empty uses the source default prim."
+                }
+            },
+            "code": [
+                "from usd_for_nxt import composition",
+                "self.added = composition.add_reference_path(self.prim, self.asset_path, self.source_prim_path)"
+            ]
+        },
+        "/AddPayloadPath": {
+            "attrs": {
+                "prim": {
+                    "comment": "Destination Usd.Prim"
+                },
+                "asset_path": {
+                    "comment": "External asset path as authored"
+                },
+                "added": {
+                    "comment": "Whether USD accepted the edit"
+                },
+                "source_prim_path": {
+                    "value": "",
+                    "comment": "Absolute source prim path. Empty uses the source default prim."
+                }
+            },
+            "code": [
+                "from usd_for_nxt import composition",
+                "self.added = composition.add_payload_path(self.prim, self.asset_path, self.source_prim_path)"
             ]
         }
     }

@@ -68,3 +68,32 @@ def set_meters_per_unit(stage, meters):
 
 def has_authored_units(stage):
     return UsdGeom.HasAuthoredMetersPerUnit(stage)
+
+
+def get_edit_target(stage):
+    """Return the current edit target, including its path mapping."""
+    return stage.GetEditTarget()
+
+
+def local_edit_target(stage, layer):
+    """Resolve a layer in the stage's local layer stack to an edit target."""
+    if not layer or not stage.HasLocalLayer(layer):
+        raise ValueError("The edit layer must belong to the stage's local layer stack.")
+    if not layer.permissionToEdit:
+        raise ValueError(f"Layer does not allow editing: {layer.identifier}")
+    return stage.GetEditTargetForLocalLayer(layer)
+
+
+def set_edit_target(stage, layer):
+    """Set the target to a local layer and return the previous target."""
+    previous = get_edit_target(stage)
+    stage.SetEditTarget(local_edit_target(stage, layer))
+    return previous
+
+
+def save_layer(layer):
+    """Save only the specified file-backed layer."""
+    if not layer or layer.anonymous:
+        raise ValueError("Saving requires a file-backed layer.")
+    if not layer.Save():
+        raise RuntimeError(f"Could not save layer: {layer.identifier}")
