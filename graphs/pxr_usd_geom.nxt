@@ -188,7 +188,7 @@
         "/Mesh": {
             "attrs": {
                 "mesh": {
-                    "comment": "Returns self.mesh"
+                    "comment": "Returns a UsdGeomMesh authored into the input stage. Its file format comes from the stage layer; CreateNew defaults to crate-format .usd."
                 },
                 "prim_name": {
                     "comment": "Name of the prim that will be made",
@@ -340,3 +340,4 @@
         }
     }
 }
+
