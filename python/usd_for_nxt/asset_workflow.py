@@ -21,6 +21,36 @@ def inspect_stage(stage):
     return {"errors": errors, "warnings": warnings}
 
 
+def relative_reference(source, output):
+    try:
+        relative = Path(os.path.relpath(source, output.parent)).as_posix()
+    except ValueError as error:
+        raise ValueError("Input and output must be on the same drive.") from error
+    return "./" + relative if not relative.startswith("../") else relative
+
+
+def write_validated_layer(layer, output, report):
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("x", encoding="utf-8") as stream:
+        try:
+            stream.write(layer.ExportToString())
+            stream.flush()
+        except Exception:
+            stream.close()
+            output.unlink()
+            raise
+    try:
+        diagnostics = inspect_stage(Usd.Stage.Open(str(output)))
+    except Exception:
+        output.unlink()
+        raise
+    for severity in ("errors", "warnings"):
+        report[severity].extend(diagnostics[severity])
+    if report["errors"]:
+        output.unlink()
+    return report
+
+
 def assemble_asset(model_path, output_path, asset_name, look_path=None):
     """Reference the model and optional stronger look, then export a new USDA."""
     if not model_path:
@@ -49,11 +79,7 @@ def assemble_asset(model_path, output_path, asset_name, look_path=None):
         diagnostics = inspect_stage(stage)
         for severity in ("errors", "warnings"):
             report[severity].extend(f"{source}: {item}" for item in diagnostics[severity])
-        try:
-            relative = Path(os.path.relpath(source, output.parent)).as_posix()
-        except ValueError as error:
-            raise ValueError("Input and output must be on the same drive.") from error
-        references.append("./" + relative if not relative.startswith("../") else relative)
+        references.append(relative_reference(source, output))
     if report["errors"]:
         return report
 
@@ -74,26 +100,7 @@ def assemble_asset(model_path, output_path, asset_name, look_path=None):
         Sdf.Reference(path) for path in reversed(references)
     ]
 
-    output.parent.mkdir(parents=True, exist_ok=True)
-    # Reserve a new output path without overwriting an existing asset.
-    with output.open("x", encoding="utf-8") as stream:
-        try:
-            stream.write(root_layer.ExportToString())
-            stream.flush()
-        except Exception:
-            stream.close()
-            output.unlink()
-            raise
-    try:
-        diagnostics = inspect_stage(Usd.Stage.Open(str(output)))
-    except Exception:
-        output.unlink()
-        raise
-    for severity in ("errors", "warnings"):
-        report[severity].extend(diagnostics[severity])
-    if report["errors"]:
-        output.unlink()
-    return report
+    return write_validated_layer(root_layer, output, report)
 
 
 def assemble_and_report(model_path, output_path, asset_name, look_path=None):

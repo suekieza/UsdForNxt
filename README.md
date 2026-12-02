@@ -59,6 +59,34 @@ python asset_workflow.py examples/assets/BrokenModel.usda examples/output/Broken
 The second command reports a missing reference, exits with status 1, and leaves
 no output file.
 
+## Assemble a set
+
+Open `examples/AssembleSet.nxt` and execute **AssembleSet**, or run it headless
+from the repository root:
+
+```sh
+python -c "import nxt; nxt.execute_graph('examples/AssembleSet.nxt')"
+```
+
+The graph takes a JSON placement manifest and writes a new `set.usda` with
+`/World` as its default prim and assembly root. Run **AssembleAsset** first to
+publish each reusable component with its model and look. Then list the
+published asset entry points and their placements:
+
+```json
+[
+  {"prim_path": "/World/Chair", "asset_path": "assets/chair/chair.usda", "translate": [0, 0, 0]},
+  {"prim_path": "/World/Furniture/Table", "asset_path": "assets/table/table.usda", "translate": [150, 0, 0]}
+]
+```
+
+Input paths are relative to the manifest. Published references are relative
+to the set layer. `translate` is optional and uses stage units (centimeters
+for the default Y-up setup). The graph preserves the asset's own transform
+ops and puts placement in the set layer. Intermediate prims are groups.
+As with the asset graph, composition errors prevent publication and existing
+output files are protected.
+
 ## Node library
 
 See [the node reference and original examples](Example.md). **OpenExisting**
