@@ -24,7 +24,9 @@ I will be adding to these as I go along.
 ![Alt text](images/coreusd.png?raw=true "CoreNodes")
 
  - OpenOrFind: A more robust method of opening or creating usd files.
- - CreateNew: Creates a new empty layer with the given identifier.
+ - CreateNew: Creates a new empty layer with the given identifier. Its default
+   file type is crate-format `.usd`; use the `type` input to choose another USD
+   format when needed.
  - StageOpen: Attempt to find a matching existing stage in a cache if UsdStageCacheContext objects exist on the stack. Failing that, create a new stage and recursively compose prims defined within and referenced by the layer at filePath, which must already exist.
  - RootLayerSave: Save out the Root layer to a stage.
  - GetPrimAtPath: Returns the prim at the given path.
@@ -43,7 +45,10 @@ I will be adding to these as I go along.
 
  - Sphere: Construct a UsdGeom Sphere on UsdPrim. [details](https://graphics.pixar.com/usd/docs/api/class_usd_geom_sphere.html#details)
  - Cube: Construct a UsdGeom Cube on UsdPrim. [details](https://graphics.pixar.com/usd/docs/api/class_usd_geom_cube.html#details)
- - Mesh: Construct a UsdGeomMesh on UsdPrim. [details](https://graphics.pixar.com/usd/docs/api/class_usd_geom_mesh.html#details)
+ - Mesh: Construct a UsdGeomMesh on the supplied stage. The stage's layer
+   determines the saved file format; `CreateNew` defaults to crate-format
+   `.usd`. Set mesh topology and points through the schema attributes after
+   creating the prim. [details](https://graphics.pixar.com/usd/docs/api/class_usd_geom_mesh.html#details)
  - Cone: Construct a UsdGeom Cone on UsdPrim. [details](https://graphics.pixar.com/usd/docs/api/class_usd_geom_cone.html#details)
  - Points: Construct a UsdGeom Points on UsdPrim. [details](https://graphics.pixar.com/usd/docs/api/class_usd_geom_points.html#details)
  - NurbsPatch: Construct a UsdGeom NurbsPatch on UsdPrim. [details](https://graphics.pixar.com/usd/docs/api/class_usd_geom_nurbs_patch.html#details)
@@ -163,3 +168,4 @@ By default the example writes to `examples/output/edit-target/`. Set
 | Geometry | `SetVisibilityInLayer` | Author visibility in a local layer and restore the preceding edit target when the operation exits. |
 | Layers | `AddSublayerPath`, `AddReferencePath`, `AddPayloadPath` | Author an asset path directly. Relative arcs resolve from their authoring layer. An empty source prim path uses the referenced or payload asset's default prim. |
 | Helpers | `InspectPrimStack`, `ReportCompositionErrors` | List contributing prim specs and inspect errors on the stage as currently composed. |
+
