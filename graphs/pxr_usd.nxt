@@ -123,7 +123,7 @@
                 "type": {
                     "comment": "type of usd file (usd, usdc, usda, usdz)",
                     "type": "raw",
-                    "value": "usda"
+                    "value": "usd"
                 }
             },
             "code": [
@@ -258,7 +258,7 @@
                 "type": {
                     "comment": "type of usd file (usd, usdc, usda, usdz)",
                     "type": "raw",
-                    "value": "usda"
+                    "value": "usd"
                 }
             },
             "code": [
@@ -379,7 +379,7 @@
                 "type": {
                     "comment": "type of usd file (usd, usdc, usda, usdz)",
                     "type": "raw",
-                    "value": "usda"
+                    "value": "usd"
                 }
             },
             "code": [
@@ -416,7 +416,7 @@
                 "type": {
                     "comment": "type of usd file (usd, usdc, usda, usdz)",
                     "type": "raw",
-                    "value": "usda"
+                    "value": "usd"
                 }
             },
             "code": [
@@ -492,3 +492,4 @@
         }
     }
 }
+
