@@ -15,8 +15,8 @@ WORLD = Sdf.Path("/World")
 def assemble_set(placements_path, output_path):
     manifest = Path(placements_path).resolve()
     output = Path(output_path).resolve()
-    if output.suffix.lower() != ".usda":
-        raise ValueError("Use a .usda output path.")
+    if output.suffix.lower() != ".usd":
+        raise ValueError("Use a .usd output path for a published set.")
     placements = json.loads(manifest.read_text(encoding="utf-8"))
     if not isinstance(placements, list) or not placements:
         raise ValueError("The placement manifest needs at least one asset.")
@@ -46,8 +46,16 @@ def assemble_set(placements_path, output_path):
             else:
                 asset = Usd.Stage.Open(str(source))
                 sources[source] = asset
+                if not asset:
+                    report["errors"].append(f"Unable to open USD stage: {source}")
+                    continue
                 for severity, messages in inspect_stage(asset).items():
                     report[severity].extend(f"{source}: {message}" for message in messages)
+                kind = Usd.ModelAPI(asset.GetDefaultPrim()).GetKind()
+                if kind not in (Kind.Tokens.component, Kind.Tokens.assembly):
+                    report["errors"].append(
+                        f"Set assets must be published components or assemblies: {source}"
+                    )
         entries.append((path, source, translation))
     if report["errors"]:
         return report
@@ -55,7 +63,13 @@ def assemble_set(placements_path, output_path):
     stage = Usd.Stage.CreateInMemory()
     world = UsdGeom.Xform.Define(stage, WORLD).GetPrim()
     stage.SetDefaultPrim(world)
-    Usd.ModelAPI(world).SetKind(Kind.Tokens.assembly)
+    model = Usd.ModelAPI(world)
+    model.SetKind(Kind.Tokens.assembly)
+    model.SetAssetName("World")
+    model.SetAssetIdentifier(Sdf.AssetPath("./" + output.name))
+    stage.CreateClassPrim("/__class__")
+    stage.CreateClassPrim("/__class__/World")
+    world.GetInherits().AddInherit(Sdf.Path("/__class__/World"))
     UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.y)
     UsdGeom.SetStageMetersPerUnit(stage, 0.01)
     for path, source, translation in entries:

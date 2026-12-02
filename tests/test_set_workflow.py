@@ -29,14 +29,14 @@ class AssembleSetTests(unittest.TestCase):
                 '#usda 1.0\n(defaultPrim = "Model"; upAxis = "Y"; metersPerUnit = 0.01)\n'
                 'def Xform "Model" {\nover "Geom" {\ndouble radius = 3\n}\n}\n', encoding="utf-8",
             )
-            asset = assets / "chair.usda"
+            asset = assets / "chair.usd"
             self.assertFalse(assemble_asset(model, asset, "Chair", look)["errors"])
             manifest = package / "placements.json"
             manifest.write_text(json.dumps([
-                {"prim_path": "/World/Furniture/Chair", "asset_path": "assets/chair/chair.usda", "translate": [8, 0, 0]},
-                {"prim_path": "/World/Spare", "asset_path": "assets/chair/chair.usda"},
+                {"prim_path": "/World/Furniture/Chair", "asset_path": "assets/chair/chair.usd", "translate": [8, 0, 0]},
+                {"prim_path": "/World/Spare", "asset_path": "assets/chair/chair.usd"},
             ]), encoding="utf-8")
-            output = package / "set.usda"
+            output = package / "set.usd"
             self.assertFalse(assemble_set(manifest, output)["errors"])
             with self.assertRaises(FileExistsError):
                 assemble_set(manifest, output)
@@ -50,15 +50,15 @@ class AssembleSetTests(unittest.TestCase):
             self.assertEqual(Usd.ModelAPI(placed).GetKind(), Kind.Tokens.component)
             matrix = UsdGeom.XformCache().GetLocalToWorldTransform(placed)
             self.assertEqual(matrix.ExtractTranslation(), Gf.Vec3d(10, 0, 0))
-            self.assertEqual(UsdGeom.Sphere.Get(stage, "/World/Furniture/Chair/Geom").GetRadiusAttr().Get(), 3)
-            self.assertTrue(stage.GetPrimAtPath("/World/Spare/Geom"))
+            self.assertEqual(UsdGeom.Sphere.Get(stage, "/World/Furniture/Chair/geo/Geom").GetRadiusAttr().Get(), 3)
+            self.assertTrue(stage.GetPrimAtPath("/World/Spare/geo/Geom"))
 
     def test_missing_reference_leaves_no_set(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             manifest = root / "placements.json"
             manifest.write_text('[{"prim_path": "/World/Missing", "asset_path": "missing.usda"}]', encoding="utf-8")
-            output = root / "set.usda"
+            output = root / "set.usd"
             self.assertTrue(assemble_set(manifest, output)["errors"])
             self.assertFalse(output.exists())
 

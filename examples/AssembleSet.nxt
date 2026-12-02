@@ -12,7 +12,7 @@
             "start_point": true,
             "attrs": {
                 "placements_path": {"value": "${path::}/assets/SetPlacements.json"},
-                "output_path": {"value": "${path::}/output/set.usda"}
+                "output_path": {"value": "${path::}/output/set.usd"}
             },
             "code": [
                 "from usd_for_nxt import set_workflow",
