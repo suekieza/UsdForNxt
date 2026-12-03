@@ -1,10 +1,17 @@
 {
     "version": "1.17",
-    "alias": "Assemble and Validate Asset",
+    "alias": "Assemble Asset",
+    "references": [
+        "../AssetCreate/Look.nxt"
+    ],
     "meta_data": {
         "positions": {
             "/AssembleAsset": [
                 0,
+                0
+            ],
+            "/BuildPackage": [
+                1400,
                 0
             ]
         }
@@ -12,10 +19,14 @@
     "nodes": {
         "/": {
             "child_order": [
-                "AssembleAsset"
+                "AssembleAsset",
+                "BuildPackage"
             ]
         },
         "/AssembleAsset": {
+            "child_order": [
+                "PreparePackage"
+            ],
             "start_point": true,
             "attrs": {
                 "model_path": {
@@ -24,16 +35,145 @@
                 "look_path": {
                     "value": ""
                 },
+                "manifest_path": {
+                    "value": ""
+                },
+                "uv_path": {
+                    "value": ""
+                },
+                "rig_path": {
+                    "value": ""
+                },
+                "fx_path": {
+                    "value": ""
+                },
                 "asset_name": {
                     "value": "DemoAsset"
+                },
+                "asset_version": {
+                    "value": "1.0"
                 },
                 "output_path": {
                     "value": "${path::}/output/DemoAsset/DemoAsset.usd"
                 }
-            },
+            }
+        },
+        "/AssembleAsset/PreparePackage": {
             "code": [
-                "from usd_for_nxt import asset_workflow",
-                "self.report = asset_workflow.assemble_and_report(self.model_path, self.output_path, self.asset_name, self.look_path)"
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package = layers.Package(self.output_path, self.asset_name, self.model_path,",
+                "                               self.look_path, self.manifest_path, self.uv_path,",
+                "                               self.rig_path, self.fx_path)"
+            ]
+        },
+        "/BuildPackage": {
+            "child_order": [
+                "CreatePayloadLayer",
+                "SublayerMaterials",
+                "SavePayload",
+                "CreateEntryLayer",
+                "DefineAssetRoot",
+                "SetComponentKind",
+                "SetAssetInfo",
+                "AddClassInherit",
+                "AddPayload",
+                "AddModelVariants",
+                "AuthorDrawMode",
+                "SaveEntry",
+                "ValidateAsset",
+                "PublishPackage"
+            ],
+            "execute_in": "/BuildLook"
+        },
+        "/BuildPackage/CreatePayloadLayer": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package.create_layer(\"Payload\")"
+            ]
+        },
+        "/BuildPackage/SublayerMaterials": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.sublayer_materials(STAGE.package)"
+            ]
+        },
+        "/BuildPackage/SavePayload": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package.save(\"Payload\")"
+            ]
+        },
+        "/BuildPackage/CreateEntryLayer": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package.create_layer(\"Asset\")"
+            ]
+        },
+        "/BuildPackage/DefineAssetRoot": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package.define_root(\"Asset\")"
+            ]
+        },
+        "/BuildPackage/SetComponentKind": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package.root(\"Asset\").SetMetadata(\"kind\", \"component\")"
+            ]
+        },
+        "/BuildPackage/SetAssetInfo": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.set_asset_info(STAGE.package, self.asset_version)"
+            ],
+            "attrs": {
+                "asset_version": {
+                    "value": "${/AssembleAsset.asset_version}"
+                }
+            }
+        },
+        "/BuildPackage/AddClassInherit": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.add_class_inherit(STAGE.package)"
+            ]
+        },
+        "/BuildPackage/AddPayload": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "package = STAGE.package",
+                "package.root(\"Asset\").GetPayloads().AddPayload(\"./\" + package.paths[\"Payload\"].as_posix())"
+            ]
+        },
+        "/BuildPackage/AddModelVariants": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.add_model_variants(STAGE.package, \"Asset\")"
+            ]
+        },
+        "/BuildPackage/AuthorDrawMode": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.author_draw_mode(STAGE.package)"
+            ]
+        },
+        "/BuildPackage/SaveEntry": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package.save(\"Asset\")"
+            ]
+        },
+        "/BuildPackage/ValidateAsset": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.report = layers.validate(STAGE.package)"
+            ]
+        },
+        "/BuildPackage/PublishPackage": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.publish(STAGE.package)",
+                "print(layers.json.dumps(STAGE.report, indent=2))"
             ]
         }
     }

@@ -56,34 +56,70 @@ Group's [Guidelines for Structuring USD Assets](https://github.com/usd-wg/assets
 
 ```text
 DemoAsset/
-  DemoAsset.usd       default-prim component, class inheritance, payload arc
-  payload.usd         component root and role-layer composition
-  geo/geo.usd         crate layer with the geometry scope
-  mtl/mtl.usd         crate layer with materials and their bindings
+  DemoAsset.usd             default prim, class inheritance, payload arc
+  DemoAsset_Payload.usd     payload layer with a materials sublayer
+  DemoAsset_Materials.usd   look variants and discipline references
+  DemoAsset_Geometry.usd    model variants with geometry and UV references
 ```
 
-The root prim is an Xform with component kind, assetInfo, and inheritance from
-`/__class__/DemoAsset`. Heavy contents sit behind `payload.usd`; that layer
-composes the geometry and material role layers. The package uses relative paths
-so it can move as a directory. The model and optional look inputs are composed
-at one root before their prims are organized into `geo` and `mtl`, which keeps
-material binding targets aligned with the geometry namespace. Material bindings
-and shaders live in the stronger `mtl` layer, while geometry remains in `geo`.
-Resolvable file assets such as textures are copied into `mtl/maps` or `geo/data`
-and rebased to relative paths; unresolved resolver dependencies are reported.
-All published layers use the crate `.usd` format. Input stages need a valid default prim.
-Composition errors block output; unexpected input units or up axis are reported
-as warnings, and the graph does not rescale or reorient source geometry.
+The NXT reference stack is **Asset → Look → FX → Rig → Model**. Model owns
+geometry and UV inputs. Each discipline contributes individual nodes, with
+the visible build sequence starting at **AssembleAsset**, then Model, Rig,
+FX, Look, and finally **BuildPackage**.
 
-Run the same workflow without NXT.
+The graph writes `DemoAsset.usd`, `DemoAsset_Payload.usd`,
+`DemoAsset_Materials.usd`, and `DemoAsset_Geometry.usd`. The entry layer
+payloads the payload layer. The payload sublayers the material layer, and
+the material layer references the contributed discipline layers. Rig and FX
+files are authored when inputs are supplied. The rig option puts the asset
+under a `SkelRoot` so a pre-authored skeleton and its bindings can compose.
+Rig and FX inputs should already contain their USD opinions, such as skin
+bindings or volume fields.
+
+For multiple models, pass `manifest_path` on **AssembleAsset**. A manifest can
+provide model choices, a UV overlay per model, and per-model shading choices:
+
+```json
+{
+  "default_model": "Utah",
+  "meters_per_unit": 1,
+  "models": {
+    "Utah": {
+      "geo": "geo/UtahTeapot.usd",
+      "uv": "geo/UtahUV.usda",
+      "looks": {"Ceramic": "looks/UtahCeramic.usda"}
+    },
+    "Fancy": {
+      "geo": {"path": "geo/FancyTeapot.usd", "prim": "/FancyTeapot"},
+      "looks": {"Porcelain": "looks/FancyPorcelain.usda"}
+    }
+  }
+}
+```
+
+The graph preserves each input's namespace below its source prim. Author UV,
+shading, and rig binding opinions against the corresponding geometry paths.
+Use relative dependencies inside the manifest directory, or inside the model
+directory for the single-model graph inputs. Inputs must use the package's
+units and up axis. The graph validates the saved layers and all variant
+combinations before moving the entry USD into the new publish directory.
+
+### Rebuild the Working Group Teapot
+
+Point the example at `full_assets/Teapot` from a checkout of
+[usd-wg/assets](https://github.com/usd-wg/assets). The script supplies the
+original geometry, extracted look contributions, card textures, and bounds
+to the same NXT graph.
 
 ```sh
-python asset_workflow.py examples/assets/Model.usda examples/output/CustomAsset/CustomAsset.usd --name CustomAsset
-python asset_workflow.py examples/assets/BrokenModel.usda examples/output/Broken/Broken.usd --name Broken
+python examples/rebuild_teapot.py /path/to/assets/full_assets/Teapot examples/output/Teapot/Teapot.usd
 ```
 
-The second command reports a missing reference, exits with status 1, and leaves
-no output file.
+The upstream Teapot asset is CC0. See the [Teapot credits](https://github.com/usd-wg/assets/tree/main/full_assets/Teapot)
+for the contributions from Chris Rydalch, SideFX, and Poly Haven.
+
+The legacy Python workflow is also available through `asset_workflow.py`.
+Its component packaging layout differs from the layered NXT example.
 
 ## Assemble a set
 
