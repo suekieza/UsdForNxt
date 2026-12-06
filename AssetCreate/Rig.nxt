@@ -1,0 +1,59 @@
+{
+    "version": "1.17",
+    "alias": "Rig",
+    "references": [
+        "./Model.nxt"
+    ],
+    "meta_data": {
+        "positions": {
+            "/BuildRig": [
+                560,
+                0
+            ]
+        }
+    },
+    "nodes": {
+        "/": {
+            "child_order": [
+                "BuildRig"
+            ]
+        },
+        "/BuildRig": {
+            "child_order": [
+                "CreateRigLayer",
+                "DefineRigRoot",
+                "ReferenceRig",
+                "SaveRig"
+            ],
+            "execute_in": "/BuildModel"
+        },
+        "/BuildRig/CreateRigLayer": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "if STAGE.package.optional[\"Rig\"]:",
+                "    STAGE.package.create_layer(\"Rig\")"
+            ]
+        },
+        "/BuildRig/DefineRigRoot": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "if STAGE.package.optional[\"Rig\"]:",
+                "    STAGE.package.define_root(\"Rig\")"
+            ]
+        },
+        "/BuildRig/ReferenceRig": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "if STAGE.package.optional[\"Rig\"]:",
+                "    layers.reference_optional(STAGE.package, \"Rig\")"
+            ]
+        },
+        "/BuildRig/SaveRig": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "if STAGE.package.optional[\"Rig\"]:",
+                "    STAGE.package.save(\"Rig\")"
+            ]
+        }
+    }
+}

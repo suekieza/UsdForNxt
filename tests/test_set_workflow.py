@@ -42,7 +42,7 @@ class AssembleSetTests(unittest.TestCase):
                 assemble_set(manifest, output)
             moved = home / "relocated"
             shutil.move(str(package), str(moved))
-            stage = Usd.Stage.Open(str(moved / "set.usda"))
+            stage = Usd.Stage.Open(str(moved / "set.usd"))
             self.assertEqual(stage.GetDefaultPrim().GetPath().pathString, "/World")
             group = stage.GetPrimAtPath("/World/Furniture")
             self.assertEqual(Usd.ModelAPI(group).GetKind(), Kind.Tokens.group)

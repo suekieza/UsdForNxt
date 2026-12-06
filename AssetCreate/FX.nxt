@@ -1,0 +1,59 @@
+{
+    "version": "1.17",
+    "alias": "FX",
+    "references": [
+        "./Rig.nxt"
+    ],
+    "meta_data": {
+        "positions": {
+            "/BuildFX": [
+                840,
+                0
+            ]
+        }
+    },
+    "nodes": {
+        "/": {
+            "child_order": [
+                "BuildFX"
+            ]
+        },
+        "/BuildFX": {
+            "child_order": [
+                "CreateFXLayer",
+                "DefineFXRoot",
+                "ReferenceFX",
+                "SaveFX"
+            ],
+            "execute_in": "/BuildRig"
+        },
+        "/BuildFX/CreateFXLayer": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "if STAGE.package.optional[\"FX\"]:",
+                "    STAGE.package.create_layer(\"FX\")"
+            ]
+        },
+        "/BuildFX/DefineFXRoot": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "if STAGE.package.optional[\"FX\"]:",
+                "    STAGE.package.define_root(\"FX\")"
+            ]
+        },
+        "/BuildFX/ReferenceFX": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "if STAGE.package.optional[\"FX\"]:",
+                "    layers.reference_optional(STAGE.package, \"FX\")"
+            ]
+        },
+        "/BuildFX/SaveFX": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "if STAGE.package.optional[\"FX\"]:",
+                "    STAGE.package.save(\"FX\")"
+            ]
+        }
+    }
+}

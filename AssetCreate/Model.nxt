@@ -1,0 +1,67 @@
+{
+    "version": "1.17",
+    "alias": "Model",
+    "references": [],
+    "meta_data": {
+        "positions": {
+            "/BuildModel": [
+                280,
+                0
+            ]
+        }
+    },
+    "nodes": {
+        "/": {
+            "child_order": [
+                "BuildModel"
+            ]
+        },
+        "/BuildModel": {
+            "child_order": [
+                "CreateGeometryLayer",
+                "DefineGeometryRoot",
+                "AddModelVariants",
+                "ReferenceGeometry",
+                "ReferenceUV",
+                "SaveGeometry"
+            ],
+            "execute_in": "/AssembleAsset"
+        },
+        "/BuildModel/CreateGeometryLayer": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package.create_layer(\"Geometry\")"
+            ]
+        },
+        "/BuildModel/DefineGeometryRoot": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package.define_root(\"Geometry\")"
+            ]
+        },
+        "/BuildModel/AddModelVariants": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.add_model_variants(STAGE.package, \"Geometry\")"
+            ]
+        },
+        "/BuildModel/ReferenceGeometry": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.reference_model_inputs(STAGE.package, \"geo\")"
+            ]
+        },
+        "/BuildModel/ReferenceUV": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.reference_model_inputs(STAGE.package, \"uv\")"
+            ]
+        },
+        "/BuildModel/SaveGeometry": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package.save(\"Geometry\")"
+            ]
+        }
+    }
+}

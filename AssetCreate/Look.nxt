@@ -1,0 +1,92 @@
+{
+    "version": "1.17",
+    "alias": "Look",
+    "references": [
+        "./FX.nxt"
+    ],
+    "meta_data": {
+        "positions": {
+            "/BuildLook": [
+                1120,
+                0
+            ]
+        }
+    },
+    "nodes": {
+        "/": {
+            "child_order": [
+                "BuildLook"
+            ]
+        },
+        "/BuildLook": {
+            "child_order": [
+                "CreateMaterialsLayer",
+                "DefineMaterialsRoot",
+                "ReferenceFX",
+                "ReferenceRig",
+                "ReferenceGeometry",
+                "AddModelVariants",
+                "AddShadingVariants",
+                "ReferenceLooks",
+                "SaveMaterials"
+            ],
+            "execute_in": "/BuildFX"
+        },
+        "/BuildLook/CreateMaterialsLayer": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package.create_layer(\"Materials\")"
+            ]
+        },
+        "/BuildLook/DefineMaterialsRoot": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package.define_root(\"Materials\")"
+            ]
+        },
+        "/BuildLook/ReferenceFX": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "if STAGE.package.optional[\"FX\"]:",
+                "    layers.reference_discipline(STAGE.package, \"FX\")"
+            ]
+        },
+        "/BuildLook/ReferenceRig": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "if STAGE.package.optional[\"Rig\"]:",
+                "    layers.reference_discipline(STAGE.package, \"Rig\")"
+            ]
+        },
+        "/BuildLook/ReferenceGeometry": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.reference_discipline(STAGE.package, \"Geometry\")"
+            ]
+        },
+        "/BuildLook/AddModelVariants": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.add_model_variants(STAGE.package, \"Materials\")"
+            ]
+        },
+        "/BuildLook/AddShadingVariants": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.add_shading_variants(STAGE.package)"
+            ]
+        },
+        "/BuildLook/ReferenceLooks": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "layers.reference_looks(STAGE.package)"
+            ]
+        },
+        "/BuildLook/SaveMaterials": {
+            "code": [
+                "from usd_for_nxt import discipline_layers as layers",
+                "STAGE.package.save(\"Materials\")"
+            ]
+        }
+    }
+}
