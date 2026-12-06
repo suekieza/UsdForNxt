@@ -28,7 +28,7 @@
                     "value": "DemoAsset"
                 },
                 "output_path": {
-                    "value": "${path::}/output/DemoAsset.usda"
+                    "value": "${path::}/output/DemoAsset/DemoAsset.usd"
                 }
             },
             "code": [

@@ -1,0 +1,23 @@
+{
+    "version": "1.17",
+    "alias": "Assemble and Validate Set",
+    "meta_data": {
+        "positions": {"/AssembleSet": [0, 0]}
+    },
+    "nodes": {
+        "/": {
+            "child_order": ["AssembleSet"]
+        },
+        "/AssembleSet": {
+            "start_point": true,
+            "attrs": {
+                "placements_path": {"value": "${path::}/assets/SetPlacements.json"},
+                "output_path": {"value": "${path::}/output/set.usd"}
+            },
+            "code": [
+                "from usd_for_nxt import set_workflow",
+                "self.report = set_workflow.assemble_and_report(self.placements_path, self.output_path)"
+            ]
+        }
+    }
+}

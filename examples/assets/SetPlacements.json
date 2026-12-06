@@ -1,0 +1,4 @@
+[
+    {"prim_path": "/World/Left", "asset_path": "../output/DemoAsset/DemoAsset.usd", "translate": [-15, 0, 0]},
+    {"prim_path": "/World/Furniture/Right", "asset_path": "../output/DemoAsset/DemoAsset.usd", "translate": [15, 0, 0]}
+]
